@@ -15,34 +15,41 @@ const HamrawitMediaSection: React.FC = () => {
   const mediaItems: MediaItem[] = [
     {
       id: 1,
-      title: "YOUTUBE INTERVIEW 1",
+      title: "INTERVIEW",
+      description: "Interview with Selam Ayele about her journey and kickboxing at AfroHeat",
+      link: "https://youtu.be/TNFcwzFVD_c?si=mLhltZOCXkWW-Ya9",
+      image: "https://i.ytimg.com/vi/TNFcwzFVD_c/hqdefault.jpg"
+    },
+    {
+      id: 2,
+      title: "INTERVIEW 2",
       description: "First interview with Hamrawit about AfroHeat's journey",
       link: "https://youtu.be/qnWB-m7Ybys?si=BrBHG8nbaEinTmIn",
       image: "https://i.ytimg.com/vi/qnWB-m7Ybys/hqdefault.jpg" // YouTube thumbnail
     },
     {
-      id: 2,
-      title: "YOUTUBE INTERVIEW 2",
+      id: 3,
+      title: "INTERVIEW 3",
       description: "Second interview highlighting AfroHeat's impact",
       link: "https://youtu.be/Q9uazzpnEps?si=NS3zX4p7NNJvA26c",
       image: "https://i.ytimg.com/vi/Q9uazzpnEps/hqdefault.jpg" // YouTube thumbnail
     },
     {
-      id: 3,
-      title: "YOUTUBE INTERVIEW 3",
+      id: 4,
+      title: "INTERVIEW 4",
       description: "Third interview about community impact",
       link: "https://youtu.be/tnZRtSHueyA?si=7tXo6lSqYfWGRqG0",
       image: "https://i.ytimg.com/vi/tnZRtSHueyA/hqdefault.jpg" // YouTube thumbnail
     },
     {
-      id: 4,
-      title: "YOUTUBE INTERVIEW 4",
+      id: 5,
+      title: "INTERVIEW 5",
       description: "Interview about AfroHeat's mission and impact",
       link: "https://youtu.be/3znXXXJCTD4",
       image: "https://i.ytimg.com/vi/3znXXXJCTD4/hqdefault.jpg" // YouTube thumbnail
     },
     {
-      id: 5,
+      id: 6,
       title: "MERHA MAGAZINE ARTICLE",
       description: "Women Who Inspire: Celebrating the Women Transforming Addis Ababa",
       link: "https://merha.co/women-who-inspire-celebrating-the-women-transforming-addis-ababa/",

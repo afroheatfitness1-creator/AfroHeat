@@ -9,30 +9,24 @@ interface ScheduleModalProps {
 }
 
 const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose }) => {
-  const scheduleData = {
+   const scheduleData = {
      monday: {
-      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '5:00 PM', '6:00 PM', '7:00 PM'],
-      kickboxing: ['6:00 PM']
+      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '5:00 PM', '6:00 PM', '7:00 PM']
     },
     tuesday: {
-      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '6:00 PM', '7:00 PM'],
-      kickboxing: ['8:00 AM']
+      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '6:00 PM', '7:00 PM']
     },
     wednesday: {
-      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '5:00 PM', '6:00 PM', '7:00 PM'],
-      kickboxing: ['6:00 PM']
+      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '5:00 PM', '6:00 PM', '7:00 PM']
     },
     thursday: {
-      strength: ['7:00 AM', '8:00 AM', '9:00 AM',  '6:00 PM', '7:00 PM'],
-      kickboxing: ['8:00 AM']
+      strength: ['7:00 AM', '8:00 AM', '9:00 AM',  '6:00 PM', '7:00 PM']
     },
     friday: {
-      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '5:00 PM', '6:00 PM'],
-      kickboxing: ['6:00 PM']
+      strength: ['7:00 AM', '8:00 AM', '9:00 AM', '5:00 PM', '6:00 PM']
     },
     saturday: {
-      strength: ['8:00 AM', '9:00 AM'],
-      kickboxing: ['9:00 AM']
+      strength: ['8:00 AM', '9:00 AM']
     }
   };
 
@@ -100,7 +94,7 @@ const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose }) => {
                     <h3 className="text-sm sm:text-base font-bold text-foreground mb-1 sm:mb-2 uppercase tracking-wide">
                       {dayNames[index]}
                     </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4">
+                    <div className="grid grid-cols-1 gap-2 sm:gap-4">
                       <div className="space-y-0.5 sm:space-y-1">
                         <h4 className="font-semibold text-primary text-[10px] sm:text-xs uppercase tracking-wide">Strength & Conditioning</h4>
                         <div className="flex flex-wrap gap-0.5 sm:gap-1">
@@ -125,30 +119,7 @@ const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose }) => {
                           })}
                         </div>
                       </div>
-                      <div className="space-y-0.5 sm:space-y-1">
-                        <h4 className="font-semibold text-primary text-[10px] sm:text-xs uppercase tracking-wide">Kickboxing</h4>
-                        <div className="flex flex-wrap gap-0.5 sm:gap-1">
-                          {scheduleData[day as keyof typeof scheduleData].kickboxing.map((time, timeIndex) => {
-                            const Icon = getIcon(time);
-                            return (
-                              <motion.div
-                                key={time}
-                                initial={{ opacity: 0, x: -10 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ 
-                                  delay: index * 0.05 + timeIndex * 0.02
-                                }}
-                                className="flex items-center gap-1 ml-1 min-w-0"
-                              >
-                                <Icon className="h-2 w-2 sm:h-2.5 sm:w-2.5 text-primary flex-shrink-0" size={8} />
-                                <span className="text-[10px] sm:text-xs font-bold text-foreground whitespace-nowrap">
-                                  {time}
-                                </span>
-                              </motion.div>
-                            );
-                          })}
-                        </div>
-                      </div>
+  
                     </div>
                   </motion.div>
                 </Fragment>

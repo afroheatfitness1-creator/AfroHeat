@@ -16,7 +16,7 @@ import {
 
 const MembershipSection: React.FC = () => {
   const { } = useApp(); 
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
+  const [programType, setProgramType] = useState<'gym' | 'muscle'>('gym');
   const [isBootcampModalOpen, setIsBootcampModalOpen] = useState(false);
 
   const membershipPlans = [
@@ -24,19 +24,22 @@ const MembershipSection: React.FC = () => {
       id: 'basic',
       name: '1 Month',
       icon: <IconHeart className="h-6 w-6" />,
-      price: { monthly: 15000, annual: 15000 },
-      originalPrice: { monthly: 1500, annual: 15000 },
+      gymPrice: 12000,
+      musclePrice: 18000,
       description: 'Perfect for getting started with AfroHeat',
       popular: false,
       color: 'from-primary to-primary/80',
-      features: [
+      gymFeatures: [
         'Strength & Conditioning (Mon-Fri)',
-        '1 Free Kickboxing session',
         'Sauna access included',
         'Women-only environment'
       ],
-      kickboxingPrice: 10000,
-      bothClassesPrice: 20000,
+      muscleFeatures: [
+        'Everything in GYM Only Access',
+        'Specialized Build Muscle program',
+        'Personalized workout plans',
+        'Progress tracking & nutrition guidance'
+      ],
       notIncluded: [
         'Pause options'
       ]
@@ -45,47 +48,79 @@ const MembershipSection: React.FC = () => {
       id: 'premium',
       name: '3 Months',
       icon: <IconStar className="h-6 w-6" />,
-      price: { monthly: 33000, annual: 33000 },
-      originalPrice: { monthly: 33000, annual: 33000 },
+      gymPrice: 32400,
+      musclePrice: 45900,
       description: 'Most popular choice for committed members',
       popular: true,
       color: 'from-primary to-secondary',
-      features: [
-        'Everything in 1 Month',
+      gymFeatures: [
+        'Everything in 1 Month GYM',
         'Max 2 weeks pause option',
         'Better value per month',
         'Consistent routine building'
       ],
-      kickboxingPrice: 23000,
-      bothClassesPrice: 43000,
+      muscleFeatures: [
+        'Everything in 1 Month Muscle',
+        'Max 2 weeks pause option',
+        'Better value per month',
+        'Consistent routine building'
+      ],
       notIncluded: []
     },
     {
       id: 'elite',
       name: '6 Months',
       icon: <IconCrown className="h-6 w-6" />,
-      price: { monthly: 53000, annual: 53000 },
-      originalPrice: { monthly: 53000, annual: 53000 },
-      description: 'Best value with maximum flexibility and commitment',
+      gymPrice: 61200,
+      musclePrice: 70200,
+      description: 'Best value with great savings',
       popular: false,
       color: 'from-secondary to-accent',
-      features: [
-        'Everything in 3 Months',
-        '2 Free Kickboxing sessions',
-        '2 Free S&C sessions',
+      gymFeatures: [
+        'Everything in 3 Months GYM',
         'Max 1 month pause option',
         'Best value pricing',
         'Long-term transformation'
       ],
-      kickboxingPrice: 38000,
-      bothClassesPrice: 72000,
+      muscleFeatures: [
+        'Everything in 3 Months Muscle',
+        'Max 1 month pause option',
+        'Best value pricing',
+        'Long-term transformation'
+      ],
+      notIncluded: []
+    },
+    {
+      id: 'yearly',
+      name: '1 Year',
+      icon: <IconCrown className="h-6 w-6" />,
+      gymPrice: 100800,
+      musclePrice: 113000,
+      description: 'Maximum savings for the whole year',
+      popular: false,
+      color: 'from-primary to-primary/80',
+      gymFeatures: [
+        'Everything in 6 Months GYM',
+        'Max 3 months pause option',
+        'Maximum savings',
+        'Year-long transformation journey'
+      ],
+      muscleFeatures: [
+        'Everything in 6 Months Muscle',
+        'Max 3 months pause option',
+        'Maximum savings',
+        'Year-long transformation journey'
+      ],
       notIncluded: []
     }
   ];
 
   const handleSelectPlan = () => {
-    setIsBootcampModalOpen(true); // Open the same form as Bootcamp when choosing a plan
+    setIsBootcampModalOpen(true);
   };
+
+  const currentFeatures = (plan: typeof membershipPlans[0]) =>
+    programType === 'gym' ? plan.gymFeatures : plan.muscleFeatures;
 
   return (
     <section id="membership" className="pt-20 pb-8 text-foreground">
@@ -106,38 +141,36 @@ const MembershipSection: React.FC = () => {
             </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8 font-poppins">
-            Strength and conditioning (S&C) improve physical performance through exercises that build strength, power, speed, endurance, flexibility, and overall athletic ability.
-
-&  Our Kickboxing class combines techniques practiced both as a competitive sport and a form of physical fitness or self-defense.
+            GYM Only Access gives you full access to our strength & conditioning classes and gym facilities. Build Muscle Burn Fat is our specialized program designed to help you build lean muscle and burn fat effectively.
           </p>
 
-          {/* Class Type Toggle */}
+          {/* Program Type Toggle */}
           <div className="inline-flex items-center bg-muted rounded-full p-1 mb-8">
             <button
-              onClick={() => setBillingCycle('monthly')}
+              onClick={() => setProgramType('gym')}
               className={`px-6 py-2 rounded-full font-medium transition-all ${
-                billingCycle === 'monthly'
+                programType === 'gym'
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              S&C Classes
+              GYM Only Access
             </button>
             <button
-              onClick={() => setBillingCycle('annual')}
+              onClick={() => setProgramType('muscle')}
               className={`px-6 py-2 rounded-full font-medium transition-all ${
-                billingCycle === 'annual'
+                programType === 'muscle'
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              Both Classes
+              Build Muscle Burn Fat
             </button>
           </div>
         </motion.div>
 
         {/* Membership Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-16">
           {membershipPlans.map((plan, index) => (
             <motion.div
               key={plan.id}
@@ -162,7 +195,7 @@ const MembershipSection: React.FC = () => {
                 <div className="relative z-20 h-full flex flex-col">
                   {/* Plan Header */}
                   <div className="text-center mb-8">
-                    <div className={`inline-flex items-center justify-center w-12 h-12 bg-primary rounded-xl text-primary-foreground mb-4`}>
+                    <div className="inline-flex items-center justify-center w-12 h-12 bg-primary rounded-xl text-primary-foreground mb-4">
                       {plan.icon}
                     </div>
                     <h3 className="text-2xl font-bold text-foreground mb-2 font-industry">{plan.name}</h3>
@@ -173,34 +206,21 @@ const MembershipSection: React.FC = () => {
                   <div className="text-center mb-8">
                     <div className="flex items-baseline justify-center">
                       <span className="text-4xl font-bold text-foreground font-poppins">
-                        {billingCycle === 'monthly'
-                          ? `${plan.price.monthly.toLocaleString()} ETB`
-                          : billingCycle === 'annual' && plan.bothClassesPrice
-                          ? `${plan.bothClassesPrice.toLocaleString()} ETB`
-                          : `${plan.price.monthly.toLocaleString()} ETB`
+                        {programType === 'gym'
+                          ? `${plan.gymPrice.toLocaleString()} ETB`
+                          : `${plan.musclePrice.toLocaleString()} ETB`
                         }
                       </span>
                     </div>
                     <div className="mt-2 text-sm text-muted-foreground font-poppins">
-                      {billingCycle === 'monthly' && (
-                        <div>
-                          <div className="mb-1">S&C: {plan.price.monthly.toLocaleString()} ETB</div>
-                          <div className="mb-1">Kickboxing: {plan.kickboxingPrice?.toLocaleString()} ETB</div>
-                          
-                        </div>
-                      )}
-                      {billingCycle === 'annual' && (
-                        <div className="text-secondary font-medium">
-                          Both S&C + Kickboxing Included
-                        </div>
-                      )}
+                      {programType === 'gym' ? 'GYM Only Access' : 'Build Muscle Burn Fat'}
                     </div>
                   </div>
 
                   {/* Features */}
                   <div className="flex-grow mb-8">
                     <ul className="space-y-3">
-                      {plan.features.map((feature, featureIndex) => (
+                      {currentFeatures(plan).map((feature, featureIndex) => (
                         <li key={featureIndex} className="flex items-start">
                           <IconCheck className="h-5 w-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" />
                           <span className="text-foreground text-sm font-poppins">{feature}</span>

@@ -65,13 +65,6 @@ const AboutTrainersSection: React.FC = () => {
       description: 'Founder and Group exercise instructor who has successfully completed the objectives and skills evaluation in accordance with the ISSA CPR and AER certification curriculum.',
       image: '/images/Trainers/hamrawit-gizaw-head-coach.webp'
     },
-    {
-      id: '2',
-      name: 'SELAMAWIT AYELE',
-      role: 'KIKBOXING & STRENGTH',
-      description: 'Kickboxing instructor and Level 2 health-related physical fitness coach who has successfully completed First Aid training at the Tikur Anbessa Specialized Hospital Training Center.',
-      image: '/images/Trainers/selam-ayele-kikboxing-strength-trainer.webp'
-    }
   ];
 
   return (
@@ -97,7 +90,7 @@ const AboutTrainersSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className={`flex flex-col ${trainer.name === 'SELAM AYELE' ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-12 max-w-6xl mx-auto bg-card rounded-2xl shadow-lg border border-border overflow-hidden hover:shadow-xl hover:border-primary transition-all duration-300`}
+              className={`flex flex-col md:flex-row items-center gap-8 md:gap-12 max-w-6xl mx-auto bg-card rounded-2xl shadow-lg border border-border overflow-hidden hover:shadow-xl hover:border-primary transition-all duration-300`}
             >
               <div className="w-full md:w-2/5 overflow-hidden">
                 <TrainerImage
