@@ -63,7 +63,21 @@ const AboutTrainersSection: React.FC = () => {
       name: 'HAMRAWIT GIZAW',
       role: 'Head Trainer',
       description: 'Founder and Group exercise instructor who has successfully completed the objectives and skills evaluation in accordance with the ISSA CPR and AER certification curriculum.',
-      image: '/images/Trainers/hamrawit-gizaw-head-coach.webp'
+      image: '/images/Trainers/hamrawit.webp'
+    },
+    {
+      id: '2',
+      name: 'Coach Selam',
+      role: 'Trainer',
+      description: '',
+      image: '/images/Trainers/selam.webp'
+    },
+    {
+      id: '3',
+      name: 'Coach Fre',
+      role: 'Trainer',
+      description: '',
+      image: '/images/Trainers/fre.webp'
     },
   ];
 
