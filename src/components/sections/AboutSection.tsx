@@ -137,14 +137,14 @@ const AboutSection: React.FC<AboutSectionProps> = ({ onBootcampOpen, onDanceClas
   const services = [
     {
       title: "Bootcamp",
-      src: "/images/new/bootcampvid.webm",
+      src: "/images/rebrand/8.webp",
       description: "Intensive program combining strength, cardio, and mobility. Transform your fitness with expert guidance in a supportive group setting.",
       ctaText: "Start Bootcamp",
       onClick: onBootcampOpen
     },
     {
       title: "AfroHeat Studio",
-      src: "/images/new/dance.webp",
+      src: "/images/rebrand/2.webp",
       description: "Join our other classes like pilates, yoga & more.",
       ctaText: "More Info",
       onClick: onDanceClassOpen
@@ -189,9 +189,9 @@ const AboutSection: React.FC<AboutSectionProps> = ({ onBootcampOpen, onDanceClas
             <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
               <div className="flex justify-center my-0 px-0 sm:px-0 lg:px-0 xl:px-0">
                 <WhyChooseUsCards
-                  leftImage="/images/why-us/IMG_20251001_122529_701.webp"
-                  middleImage="/images/why-us/IMG_20251001_122538_467.webp"
-                  rightImage="/images/why-us/IMG_2523.webp"
+                  leftImage="/images/rebrand/16.webp"
+                  middleImage="/images/rebrand/3.webp"
+                  rightImage="/images/rebrand/1.webp"
                 />
               </div>
             </div>

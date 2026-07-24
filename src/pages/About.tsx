@@ -28,9 +28,11 @@ const About: React.FC = () => {
 
   const pictureCollections = useMemo(() => ({
     outcommunity: [
-      { id: 1, image: "/images/about us/our space/1.webp", title: "" },
-      { id: 2, image: "/images/about us/our space/2.webp", title: "" },
-      { id: 3, image: "/images/about us/our space/3.webp", title: "" }
+      { id: 1, image: "/images/rebrand/15.webp", title: "" },
+      { id: 2, image: "/images/rebrand/14.webp", title: "" },
+      { id: 3, image: "/images/rebrand/9.webp", title: "" },
+      { id: 2, image: "/images/rebrand/6.webp", title: "" },
+      { id: 3, image: "/images/rebrand/4.webp", title: "" }
     ],
     transformation: [
       { id: 1, image: "/images/about us/Transformation/IMG_0381.webp", title: "" },
@@ -42,9 +44,7 @@ const About: React.FC = () => {
      
     ],
     community: [
-      { id: 1, image: "/images/about us/community engagement/IMG_4898.webp", title: "" },
-      { id: 2, image: "/images/about us/community engagement/IMG_4901.webp", title: "" },
-      { id: 3, image: "/images/about us/community engagement/IMG_8788.webp", title: "" }
+      { id: 1, image: "/images/rebrand/11.webp", title: "" }
     ],
   }), []);
 

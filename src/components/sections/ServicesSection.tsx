@@ -83,7 +83,7 @@ const ServicesSection: React.FC = () => {
       id: 1,
       title: "Bootcamp",
       description: "Whether you are just embarking on your fitness journey or need to spice up your existing routine, try our 2-month life-changing boot camp program!",
-      image: "/images/new/bootcampvid.webm",
+      image: "/images/rebrand/8.webp",
       status: "Available" as const,
     },
     {
@@ -97,14 +97,14 @@ const ServicesSection: React.FC = () => {
       id: 3,
       title: "AfroHeat Studio",
       description: "Join our other classes like pilates, yoga & more.",
-      image: "/images/new/dance.webp",
+      image: "/images/rebrand/2.webp",
       status: "Available" as const,
     },
     {
       id: 4,
       title: "Space/Studio Rental",
       description: "Rent our premium studio space for your events, workshops, or fitness classes. Fully equipped with professional sound system, mirrors, and fitness equipment.",
-      image: "/images/new/studio.webp",
+      image: "/images/rebrand/6.webp",
       status: "Available" as const,
     },
     {
