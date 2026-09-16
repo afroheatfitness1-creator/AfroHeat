@@ -149,13 +149,6 @@ const AboutSection: React.FC<AboutSectionProps> = ({ onBootcampOpen, onDanceClas
       ctaText: "More Info",
       onClick: onDanceClassOpen
     },
-    {
-      title: "Student Pass",
-      src: "/images/new/student.webp",
-      description: "Affordable and flexible access plans tailored for students. Balance fitness with your study schedule and join our vibrant community.",
-      ctaText: "Get Student Pass",
-      onClick: onDanceClassOpen  
-    },
   ];
 
   return (
@@ -382,7 +375,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ onBootcampOpen, onDanceClas
           </div>
         </motion.div>
 
-        {/* OwlEvents Section */}
+        {/* Download App Section */}
         <div className="mb-2 mt-2 w-full">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center justify-center mb-6">
@@ -390,21 +383,31 @@ const AboutSection: React.FC<AboutSectionProps> = ({ onBootcampOpen, onDanceClas
             </div>
             
             <h3 className="text-2xl md:text-3xl font-bold text-foreground font-industry mb-6">
-              Book a class using <span className="text-primary">OwlEvents</span>
+              Download the <span className="text-primary">AfroHeat app</span> to book your classes
             </h3>
             
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-base md:text-lg">
-              Reserve your spot in our fitness classes through our partner booking platform
+              Reserve your spot in our fitness classes and manage everything right from your phone.
             </p>
             
-            <a
-              href="https://owlevents.app/organizers/detail?org_id=250"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold font-poppins text-base md:text-lg shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2"
-            >
-              <span>Book Now</span>
-            </a>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.goteamup.app.afroheatfitness"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold font-poppins text-base md:text-lg shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2"
+              >
+                <span>Download for Android</span>
+              </a>
+              <a
+                href="https://apps.apple.com/app/id6788377457"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold font-poppins text-base md:text-lg shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2"
+              >
+                <span>Download for iPhone</span>
+              </a>
+            </div>
           </div>
         </div>
 

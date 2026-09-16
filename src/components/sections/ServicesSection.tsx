@@ -1,17 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import ServiceCard from '../ui/service-card';
 import BootcampModal from '@/forms/BootcampModal';
-import StudentPassModal from '@/forms/StudentPassModal';
 import StudioRentalForm from '@/forms/StudioRentalForm';
-import ContactInfoModal from '@/components/ui/ContactInfoModal';
 import DanceClassesModal from '@/components/ui/DanceClassesModal';
 import { motion } from 'framer-motion';
 
 const ServicesSection: React.FC = () => {
   const [isBootcampModalOpen, setIsBootcampModalOpen] = useState(false);
-  const [isStudentPassModalOpen, setIsStudentPassModalOpen] = useState(false);
   const [isStudioRentalModalOpen, setIsStudioRentalModalOpen] = useState(false);
-  const [isContactInfoModalOpen, setIsContactInfoModalOpen] = useState(false);
   const [isDanceClassesModalOpen, setIsDanceClassesModalOpen] = useState(false);
   const highlightTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -52,8 +48,6 @@ const ServicesSection: React.FC = () => {
       handleScrollToElement('studio-rental');
     } else if (window.location.hash === '#dance') {
       handleScrollToElement('dance');
-    } else if (window.location.hash === '#studentpass') {
-      handleScrollToElement('studentpass');
     }
   
     // Listen for hash changes (in case user navigates using links)
@@ -62,8 +56,6 @@ const ServicesSection: React.FC = () => {
         handleScrollToElement('studio-rental');
       } else if (window.location.hash === '#dance') {
         handleScrollToElement('dance');
-      } else if (window.location.hash === '#studentpass') {
-        handleScrollToElement('studentpass');
       }
     };
 
@@ -88,32 +80,18 @@ const ServicesSection: React.FC = () => {
     },
     {
       id: 2,
-      title: "Student pass",
-      description: "flexible access plans tailored specifically for students to balance fitness with busy study schedules, with budget-friendly pricing support.",
-      image: "/images/new/student.webp",
-      status: "Available" as const,
-    },
-    {
-      id: 3,
       title: "AfroHeat Studio",
       description: "Join our other classes like pilates, yoga & more.",
       image: "/images/rebrand/2.webp",
       status: "Available" as const,
     },
     {
-      id: 4,
+      id: 3,
       title: "Space/Studio Rental",
       description: "Rent our premium studio space for your events, workshops, or fitness classes. Fully equipped with professional sound system, mirrors, and fitness equipment.",
       image: "/images/rebrand/6.webp",
       status: "Available" as const,
     },
-    {
-      id: 5,
-      title: "Cafe and Meal Service",
-      description: "Enjoy healthy, nutritious meals and refreshments at our on-site cafe. We provide accessible meal plans based on your personal health and fitness needs.",
-      image: "/images/new/meal.webp",
-      status: "Available" as const,
-    }
   ];
 
   return (
@@ -132,12 +110,12 @@ const ServicesSection: React.FC = () => {
               <ServiceCard
                 key={service.id}
                 service={service}
-                id={service.title === "Space/Studio Rental" ? "studio-rental" : service.title === "AfroHeat Studio" ? "dance" : service.title === "Studentpass" ? "studentpass" : undefined}
+                id={service.title === "Space/Studio Rental" ? "studio-rental" : service.title === "AfroHeat Studio" ? "dance" : undefined}
                 onSignUp={() => {
                   if (service.title === "Bootcamp") {
                     setIsBootcampModalOpen(true);
-                  } else if (service.title === "Studentpass" || service.title === "Cafe and Meal Service") {
-                    setIsContactInfoModalOpen(true);
+                  } else if (service.title === "Space/Studio Rental") {
+                    setIsStudioRentalModalOpen(true);
                   } else if (service.title === "AfroHeat Studio") {
                     setIsDanceClassesModalOpen(true);
                   }
@@ -154,17 +132,9 @@ const ServicesSection: React.FC = () => {
         isOpen={isBootcampModalOpen}
         onClose={() => setIsBootcampModalOpen(false)}
       />
-      <StudentPassModal
-        isOpen={isStudentPassModalOpen}
-        onClose={() => setIsStudentPassModalOpen(false)}
-      />
       <StudioRentalForm
         isOpen={isStudioRentalModalOpen}
         onClose={() => setIsStudioRentalModalOpen(false)}
-      />
-      <ContactInfoModal
-        isOpen={isContactInfoModalOpen}
-        onClose={() => setIsContactInfoModalOpen(false)}
       />
       <DanceClassesModal
         isOpen={isDanceClassesModalOpen}

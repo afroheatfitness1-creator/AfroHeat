@@ -75,17 +75,12 @@ const Header: React.FC = () => {
                    <div className="relative flex items-center justify-between py-3 sm:py-4 md:py-5">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <Link to="/" className="flex items-center space-x-2">
-                <img
-                                   src={state.isDarkMode ? "images/logos/afroheat logo black.webp" : "/images/logos/afroheat purple.webp"}
-                                   alt="AfroHeat Fitness Logo"
-                                   className="h-14 w-auto max-w-full max-h-full sm:h-18 md:h-20"
-                                 />
-                                 <img
-                                   src="/images/logos/navtitle.webp"
-                                   alt="AfroHeat Fitness Title"
-                                   className="h-12 w-auto max-w-full max-h-full sm:h-14 md:h-16"
-                                 />
+              <Link to="/" className="flex items-center">
+                                     <img
+                                       src="/images/logos/navtitle.webp"
+                                       alt="AfroHeat Fitness Title"
+                                       className="h-12 w-auto max-w-full max-h-full sm:h-14 md:h-16"
+                                     />
               </Link>
             </div>
 
