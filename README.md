@@ -102,6 +102,7 @@ Links, the sharing picture and the sitemap use `https://www.afroheatfitness.com`
 - "Gym only access" does not include classes.
 - The Build Muscle Burn Fat program (BUMBUFA) is the same as "Gym plus class pass".
 - Only use photos of members who agreed to be on the website.
+- The About page says AfroHeat started "eight years ago", written at the end of 2026. Raise the number each year, in `src/parts/coaches.html` and `src/pages/about.html`.
 
 ## Never put in this project
 
