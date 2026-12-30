@@ -1,136 +1,108 @@
-# 🏋️‍♀️ AfroHeat Fitness - Women's Fitness Community Platform
+# AfroHeat Fitness website
 
-<div align="center">
+The website of AfroHeat Fitness, the women-only gym in Addis Ababa: https://www.afroheatfitness.com
 
-![AfroHeat Fitness](https://img.shields.io/badge/AfroHeat-Fitness%20Community-purple?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJaIiBmaWxsPSIjRUQ4QzIyIi8+Cjwvc3ZnPgo=)
+It is a plain, fast website with a 3D model of the gym on the home page. There is no framework and no database. Class times come live from TeamUp. Vercel hosts it.
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Production-blue?style=for-the-badge)](https://www.afroheatfitness.com/)
-[![Vercel Deployment](https://img.shields.io/badge/🚀_Vercel-Deployed-green?style=for-the-badge)](https://afro-heat.vercel.app/)
-[![React](https://img.shields.io/badge/React-18.2.0-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.2.2-3178C6?style=for-the-badge&logo=typescript)](https://typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.0-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+## Run it on your computer
 
-*A vibrant women-only fitness community celebrating music, dance, and wellness in Addis Ababa, Ethiopia*
-
-[🎯 Features](#-features) • [🚀 Quick Start](#-quick-start) • [📖 Documentation](#-documentation) • [🛠️ Tech Stack](#️-tech-stack) • [🌐 Deployment](#-deployment)
-
-</div>
-
----
-
-## 🎯 Features
-
-###  **Fitness Services**
-- **Strength & Conditioning** - Daily classes Monday through Friday
-- **Kickboxing Classes** - High-energy martial arts fitness sessions
-- **Dance Fitness** - Music-driven workouts that empower and energize
-- **Sauna Access** - Relaxation and recovery facilities included
-
-###  **Community Experience**
-- **Women-Only Environment** - Safe and supportive fitness space
-- **Trainer-Led Programs** - Expert guidance from certified instructors
-- **Community Events** - Special workshops, gatherings, and celebrations
-- **Member Testimonials** - Inspiring stories from our fitness community
-
-###  **User Experience**
-- **Modern UI/UX** - Beautiful, responsive design with smooth animations
-- **Booking System** - Easy class and membership scheduling
-- **Media Gallery** - Rich visual showcase of our community in action
-- **Contact & Location** - Integrated maps and multiple contact options
-
-###  **Technical Features**
-- **Responsive Design** - Mobile-first approach with desktop optimization
-- **Dark Mode** - Eye-friendly dark theme option
-- **Performance Optimized** - Fast loading and smooth interactions
-- **SEO Optimized** - Proper meta tags and structure for search engines
-
----
-
-
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-### Frontend
-[![React](https://img.shields.io/badge/React-18.2.0-61DAFB?style=flat-square&logo=react)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.2.2-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.0-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.18.2-0055FF?style=flat-square&logo=framer)](https://framer.com/motion)
-[![React Router](https://img.shields.io/badge/React_Router-7.8.2-CA4245?style=flat-square&logo=react-router)](https://reactrouter.com/)
-
-### Build Tools
-[![Vite](https://img.shields.io/badge/Vite-5.0.8-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![ESLint](https://img.shields.io/badge/ESLint-8.55.0-4B32C3?style=flat-square&logo=eslint)](https://eslint.org/)
-[![PostCSS](https://img.shields.io/badge/PostCSS-8.4.32-DD3735?style=flat-square&logo=postcss)](https://postcss.org/)
-
-### UI Libraries
-[![Lucide React](https://img.shields.io/badge/Lucide_React-0.544.0-000000?style=flat-square&logo=react)](https://lucide.dev/)
-[![Tabler Icons](https://img.shields.io/badge/Tabler_Icons-2.47.0-000000?style=flat-square&logo=tabler)](https://tabler-icons.io/)
-
-### Cloud & Deployment
-[![Vercel](https://img.shields.io/badge/Vercel-Deployment-0000?style=flat-square&logo=vercel)](https://vercel.com/)
-
-</div>
-
----
-
-## 📖 Documentation
-
-### 🏗️ Project Structure
+You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```
-📦 AfroHeat Fitness
-├── 📁 public/                    # Static assets and images
-│   └── 📁 images/               # Organized image assets by category
-├── 📁 src/                      # Source code
-│   ├── 📁 components/           # Reusable UI components
-│   │   ├── 📁 layout/           # Layout components (Header, Footer)
-│   │   ├── 📁 sections/         # Page sections (Hero, About, Contact)
-│   │   └── 📁 ui/              # Reusable UI elements
-│   ├── 📁 context/              # React context providers
-│   ├── 📁 forms/                # Form components
-│   ├── 📁 hooks/                # Custom React hooks
-│   ├── 📁 lib/                  # Utility functions
-│   ├── 📁 pages/                # Route components
-│   ├── 📄 App.tsx               # Main application component
-│   ├── 📄 index.css             # Global styles
-│   └── 📄 main.tsx              # Application entry point
-├── 📄 package.json              # Project dependencies and scripts
-├── 📄 tailwind.config.js        # Tailwind CSS configuration
-├── 📄 tsconfig.json             # TypeScript configuration
-└── 📄 vite.config.ts            # Vite build configuration
+npm ci          # once, to install
+npm run dev     # opens the site at http://localhost:4173, with live TeamUp classes
+npm test        # checks pictures, links and opening hours
+npm run build   # writes the finished site to ./site
 ```
 
-### 🔑 Key Features Implementation
+`npm run dev` picks up changes to `.css` and `.js` files by itself. After changing an `.html` file, `layout.mjs` or the prices, stop it and start it again.
 
-- **Fitness Services**: Comprehensive class offerings including strength training, kickboxing, and dance fitness
-- **Community Focus**: Women-only environment with supportive community atmosphere
-- **Responsive Design**: Mobile-first approach with Tailwind CSS for optimal viewing
-- **Visual Appeal**: Rich media gallery showcasing community activities
-- **Location Services**: Integrated Google Maps for easy location access
-- **Contact Integration**: Multiple contact methods and booking options
-- **Dark Mode**: User preference-based theme switching
-- **Performance**: Optimized loading and smooth animations with Framer Motion
+## Publish
 
----
+Vercel publishes every push to `main`. The settings are in `vercel.json`, so nothing needs to be set in the Vercel dashboard.
 
-## 🌐 Deployment
+1. Make the change on a new branch and run `npm test`.
+2. Push the branch. Vercel makes a preview link; check it on a phone.
+3. Merge into `main`. The site updates in about a minute.
 
-### Production URLs
-- **Main Site**: [https://www.afroheatfitness.com/](https://www.afroheatfitness.com/)
-- **Vercel**: [https://afro-heat.vercel.app/](https://afro-heat.vercel.app/)
+If something goes wrong: Vercel dashboard → project → Deployments → choose the last good one → **Instant Rollback**.
 
-### About AfroHeat
+The website that was here before this one is kept under the tag `old-site`.
 
-Founded in 2021, AfroHeat was born from Hamrawit Gizaw's passion after returning to Ethiopia from the US and UK, where she earned degrees in Computer Science and Business Psychology. Spotting a gap in women-only fitness spaces, she became a certified trainer, blending dance fitness to empower women.
+## Where to change things
 
-More than workouts, AfroHeat builds a vibrant community celebrating music, dance, and wellness for women everywhere. Located in Addis Ababa, Ethiopia, we provide a safe, supportive environment where women can strengthen their bodies, boost their confidence, and connect with like-minded individuals.
+| To change | Go to |
+|---|---|
+| Prices, plan names, what each plan includes | `src/plans.js` (used by the home page, Prices page and WhatsApp messages) |
+| WhatsApp number | `whatsapp` in `src/plans.js` (one place) |
+| Phone number for calls | search the project for `904242222` and `90 424 2222` |
+| Text on a page | `src/pages/<page>.html` |
+| Page title and Google description | the first line of `src/pages/<page>.html` |
+| Menu, header, footer, phone buttons | `src/layout.mjs` |
+| Class times, coaches of a class, free places | **TeamUp**, not here |
+| Close for a holiday | cancel all of that day's classes in **TeamUp**, not here |
+| Normal opening hours | search for `6AM to 8PM` and `6AM to 12PM`, then `src/hours.js` and `src/parts/gym.json` |
+| Times shown when TeamUp is down | `USUAL` in `src/schedule.js` |
+| Address, map link | search for `Liko Building` and `maps.app.goo.gl`, then `src/parts/gym.json` |
+| Coaches' story and photos | `src/parts/coaches.html`, `src/img/` |
+| "Look around" photos | `src/parts/look.html`, `src/img/look/` |
+| Colours of the 3D home page sections | `BG` and `FILL` in `src/main.js` |
+| Picture shown when a link is shared | `tools/share-picture.mjs` explains how |
 
----
+Pages can use these placeholders: `{{part:name}}` puts in `src/parts/name.html`, `{{wa:Your message}}` makes a WhatsApp link with that message, `{{ask}}` is the general WhatsApp question.
 
-<div align="center">
+To add a page, copy a file in `src/pages/`, change the first line, and add it to `NAV` in `src/layout.mjs` if it belongs in the menu. The sitemap updates itself.
 
-**Made with 🤍 for the AfroHeat Community**
+## How it is built
 
-</div>
+```
+api/schedule.mjs     asks TeamUp for five weeks of classes (runs on Vercel, answers are kept for one minute)
+build.mjs            puts the site together with esbuild
+src/layout.mjs       page head, header, footer, sitemap
+src/pages/           one file per page
+src/parts/           sections used by the pages
+src/app.css          all styles
+src/main.js          home page script
+src/page.js          script for the other pages (no 3D, so they open fast)
+src/shared.js        phone menu, opening line, next class
+src/schedule.js      the booking calendar
+src/hours.js         open or closed, decided by TeamUp
+src/world.js         3D: camera, light, scrolling between rooms
+src/rooms.js         3D: gym floor, studio, kickboxing
+src/comfort.js       3D: glam room, massage room, children's room
+src/building.js      3D: Liko Building at the end
+src/space.js, people.js, kit.js    3D: equipment, figures, helpers
+src/coaches.js       coaches scene, photo strips, film
+test/                the checks behind npm test
+vercel.json          Vercel settings and the addresses of the old site (/services, /events, /contact)
+```
+
+### TeamUp
+
+The site reads the public timetable only, so it needs no password. Booking happens on TeamUp's own page. The provider number is in `api/schedule.mjs`. Two optional settings can be added in Vercel, never in the code: `TEAMUP_PROVIDER_ID`, and `TEAMUP_TOKEN` for classes that are not listed publicly.
+
+- A Monday to Saturday with no classes in TeamUp shows as closed.
+- If TeamUp cannot be reached, the calendar shows the usual times and says so.
+
+### Address of the site
+
+Links, the sharing picture and the sitemap use `https://www.afroheatfitness.com`. To build for another address, set `SITE_URL`.
+
+## Design rules
+
+- Colours come from the AfroHeat posters: purples `#2a1048` `#3c1662` `#4a1a82`, pinks `#f2c6d8` `#f60696`, orange `#ee3a12`, lime `#c0f675`, aqua `#5adeea`, cream `#ead2ae`. No yellow.
+- Text is set in Helvetica Neue, with Inter where a device does not have it. The logo is drawn in `src/logo.js`; do not stretch it or retype it in a font.
+- Words never sit on top of the 3D equipment.
+- Text must stay easy to read: keep a contrast of at least 4.5 to 1.
+- Everything must work at 360 pixels wide, and for people who turn off animations.
+
+## Content rules from the gym
+
+- Do not promise a free trial or offer anywhere except the Gym Floor button. Offers change with the season.
+- "Gym only access" does not include classes.
+- The Build Muscle Burn Fat program (BUMBUFA) is the same as "Gym plus class pass".
+- Only use photos of members who agreed to be on the website.
+
+## Never put in this project
+
+Passwords, TeamUp or Vercel tokens, or members' details. Secret settings belong in Vercel → Settings → Environment Variables.

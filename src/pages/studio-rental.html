@@ -1,0 +1,46 @@
+<!--{"title":"Studio for rent in Addis Ababa | AfroHeat","share":"Rent the AfroHeat studio","description":"Rent a fitness studio in Addis Ababa for your event, workshop or class. Sound system, mirrors and fitness equipment included. Gazebo, Liko Building, 2nd floor.","path":"/studio-rental","bg":"#1a0733","ink":"#ffe6fb"}-->
+<section class="rent-hero">
+  <div>
+    <h1>Your event, our studio</h1>
+    <p class="lead">Rent the AfroHeat studio in Addis Ababa for events, workshops or your own fitness classes.</p>
+    <ul class="incl">
+      <li>Professional sound system</li>
+      <li>Mirrors</li>
+      <li>Fitness equipment</li>
+    </ul>
+    <div class="row">
+      <a class="btn" href="#ask">Ask for a Date</a>
+      <a class="btn line" href="tel:+251904242222">Call Us</a>
+    </div>
+  </div>
+  <div class="shot wide"><img data-turn="-1" src="/img/pages/studio.webp" alt="The empty studio: a wide rubber floor, bright ceiling lights and the Main character energy mural" width="1500" height="1000" decoding="async"></div>
+</section>
+
+<section class="rent-uses">
+  <figure><div class="shot"><img data-turn="1" src="/img/pages/group.webp" alt="A row of women with their arms around each other under the AfroHeat wall sign" width="1000" height="1024" loading="lazy" decoding="async"></div></figure>
+  <div>
+    <h2>Fill it with your people</h2>
+    <p class="lead">Teach a workshop, run your own class, or bring everyone together for a day. You bring the idea, and the room is already set up for movement and music.</p>
+    <div class="row"><a class="btn" href="#ask">Ask for a Date</a></div>
+  </div>
+</section>
+
+<section class="rent-ask" id="ask" data-own-cta>
+  <div>
+    <h2>Tell us what you are planning</h2>
+    <form id="rent" autocomplete="off">
+      <label class="full">What is it for?
+        <select name="what"><option value="an event">An event</option><option value="a workshop">A workshop</option><option value="a fitness class">A fitness class</option><option value="something else">Something else</option></select></label>
+      <label>Date <input type="date" name="date"></label>
+      <label>Time <input type="text" name="time" placeholder="2PM to 5PM" maxlength="40"></label>
+      <label>How many people <input type="number" name="people" min="1" max="500" inputmode="numeric"></label>
+      <label class="full">Anything else <textarea name="more" rows="3" maxlength="400"></textarea></label>
+    </form>
+  </div>
+  <div class="note">
+    <h3>Your message</h3>
+    <p id="rent-text"></p>
+    <a class="btn" id="rent-send" target="_blank" rel="noopener" href="{{ask}}">Send on WhatsApp</a>
+    <p class="small">This opens WhatsApp with the message ready. We will reply with availability and a price.</p>
+  </div>
+</section>

@@ -1,9 +1,13 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "site",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/services", "destination": "/classes", "permanent": false },
+    { "source": "/events", "destination": "/#community", "permanent": false },
+    { "source": "/contact", "destination": "/#visit", "permanent": false }
+  ],
+  "headers": [{ "source": "/(.*)", "has": [{ "type": "host", "value": "afroheat-3d.vercel.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
 }
- 
