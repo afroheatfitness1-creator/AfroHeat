@@ -12,7 +12,7 @@ if (MOVED[location.hash]) location.replace(MOVED[location.hash]);
 const root = document.documentElement, canvas = $('#gym');
 
 /* ---------- backdrop colours, one per stop ---------- */
-const BG = ['#f2c6d8', '#361266', '#1a0733', '#f0694e', '#efc3a8', '#2a1048', '#f7b0d2', '#220b38'];
+const BG = ['#f2c6d8', '#361266', '#1a0733', '#f0694e', '#efc3a8', '#2a1048', '#c4e5de', '#220b38'];
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => `rgb(${rgb(a).map((v, i) => Math.round(lerp(v, rgb(b)[i], t))).join(' ')})`;
 
