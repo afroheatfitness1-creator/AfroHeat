@@ -103,7 +103,7 @@ Links, the sharing picture and the sitemap use `https://www.afroheatfitness.com`
 ## Content rules from the gym
 
 - "Get a Free Trial" is the main button on every page. Its text and WhatsApp message are two lines, `OFFER` and `OFFER_MESSAGE`, in `src/layout.mjs`. Offers change with the season, so when the trial stops, change those two lines and the last line of the price picker (`src/parts/plans.html`). The trial is one gym visit and one class.
-- "Gym-only access" does not include classes.
+- "Gym-only access" does not include classes and cannot be paused. Only Build Muscle, Burn Fat can.
 - The Build Muscle Burn Fat program (BUMBUFA) is the membership with the gym and the classes. It used to be called "Gym plus class pass".
 - The coaches' cards list only what their certificates and CVs say. Hamrawit's ISSA certificate ends in August 2027, Fre's two in May 2028: update the cards when they are renewed.
 - Only use photos of the new gym (Liko Building).
