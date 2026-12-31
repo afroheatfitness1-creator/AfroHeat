@@ -1,26 +1,28 @@
 <form id="plans">
-      <fieldset class="seg">
-        <legend class="sr">Program</legend>
-        <label><input type="radio" name="prog" value="gym" checked><span>Gym only access</span></label>
-        <label><input type="radio" name="prog" value="muscle"><span>Gym plus class pass<small>Build muscle, burn fat</small></span></label>
+      <fieldset>
+        <legend>Choose your plan</legend>
+        <label><input type="radio" name="prog" value="gym"><span>Gym-only access<small>Gym floor</small></span></label>
+        <label><input type="radio" name="prog" value="muscle" checked><span>Build Muscle, Burn Fat<small>Gym + classes</small></span></label>
       </fieldset>
       <fieldset class="terms">
-        <legend class="sr">Length</legend>
+        <legend>Choose your length</legend>
         <label><input type="radio" name="term" value="0"><span>1 month</span></label>
-        <label><input type="radio" name="term" value="1" checked><span>3 months<small></small></span><b>Most popular</b></label>
-        <label><input type="radio" name="term" value="2"><span>6 months<small></small></span></label>
-        <label><input type="radio" name="term" value="3"><span>1 year<small></small></span></label>
+        <label><input type="radio" name="term" value="1" checked><span>3 months<small><i></i> · Most popular</small></span></label>
+        <label><input type="radio" name="term" value="2"><span>6 months<small><i></i></small></span></label>
+        <label><input type="radio" name="term" value="3"><span>1 year<small><i></i></small></span></label>
       </fieldset>
     </form>
     <div class="price" aria-live="polite">
       <p class="total"><strong id="total"></strong> ETB</p>
       <p id="per"></p>
     </div>
+    <h3 class="get">What you get</h3>
     <ul class="incl" id="incl"></ul>
     <div class="row">
       <a class="btn" id="join" target="_blank" rel="noopener" href="{{ask}}">Join on WhatsApp</a>
       <a class="btn line" href="tel:+251904242222">Call Us</a>
     </div>
+    <p class="try">Not ready yet? <a target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to get a free trial.}}">Get a free trial</a>: one gym visit and one class.</p>
   </div>
   <div class="barbell">
     <i class="rod"></i>
@@ -28,5 +30,4 @@
     <button type="button" class="plate"><span>3 months</span></button>
     <button type="button" class="plate"><span>6 months</span></button>
     <button type="button" class="plate"><span>1 year</span></button>
-    <i class="clip"></i>
   </div>

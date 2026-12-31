@@ -98,9 +98,9 @@ Links, the sharing picture and the sitemap use `https://www.afroheatfitness.com`
 
 ## Content rules from the gym
 
-- The free trial is offered in three places: the first button on the home page, the Gym Floor button and the Glam Room button. Offers change with the season, so when the trial stops, change all three in `src/pages/index.html`.
-- "Gym only access" does not include classes.
-- The Build Muscle Burn Fat program (BUMBUFA) is the same as "Gym plus class pass".
+- The free trial is offered in four places: the first button on the home page, the Gym Floor button and the Glam Room button (`src/pages/index.html`), and the last line of the price picker (`src/parts/plans.html`). Offers change with the season, so when the trial stops, change all four. The trial is one gym visit and one class.
+- "Gym-only access" does not include classes.
+- The Build Muscle Burn Fat program (BUMBUFA) is the membership with the gym and the classes. It used to be called "Gym plus class pass".
 - Only use photos of members who agreed to be on the website.
 - The About page says AfroHeat started "eight years ago", written at the end of 2026. Raise the number each year, in `src/parts/coaches.html` and `src/pages/about.html`.
 

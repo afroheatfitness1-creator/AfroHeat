@@ -1,6 +1,6 @@
 // Puts a page together from src/pages, the shared header and footer, and src/parts.
 import { readFileSync, readdirSync } from 'node:fs';
-import { compareTable, whatsapp } from './plans.js';
+import { whatsapp } from './plans.js';
 
 // The address in the sharing picture, canonical links and sitemap. Set SITE_URL to build for another address.
 export const SITE = process.env.SITE_URL || 'https://www.afroheatfitness.com';
@@ -87,7 +87,7 @@ export function pages() {
     let body = src.replace(/^<!--.*?-->\n/, '');
     if (!meta.home) body = `${header(meta.path)}\n<main id="main">\n${body.trim()}\n</main>\n${foot}\n${quick}\n`;
     body = body.replace(/\{\{part:([\w-]+)\}\}/g, (_, n) => read(`./parts/${n}.html`).trim())
-      .replace('{{header}}', () => header(meta.path)).replace('{{quick}}', () => quick).replace('{{compare}}', compareTable).replace('{{social}}', () => social).replaceAll('{{ask}}', ASK)
+      .replace('{{header}}', () => header(meta.path)).replace('{{quick}}', () => quick).replace('{{social}}', () => social).replaceAll('{{ask}}', ASK)
       .replace(/\{\{wa:([^}]+)\}\}/g, (_, text) => whatsapp(text)); // a WhatsApp link with the message already written
     if (/\{\{/.test(body)) throw new Error(`${f}: unknown placeholder`);
     return { path: meta.path, file: meta.home ? 'index.html' : `${meta.path.slice(1)}/index.html`, html: `${head(meta)}${body}<script src="/${meta.home ? 'app' : 'page'}.js"></script>\n</body>\n</html>\n` };
