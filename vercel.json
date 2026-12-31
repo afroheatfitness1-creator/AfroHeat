@@ -6,7 +6,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/services", "destination": "/classes", "permanent": false },
-    { "source": "/events", "destination": "/about#look", "permanent": false },
+    { "source": "/events", "destination": "/about#gallery", "permanent": false },
     { "source": "/contact", "destination": "/#visit", "permanent": false }
   ],
   "headers": [{ "source": "/(.*)", "has": [{ "type": "host", "value": "afroheat-3d.vercel.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]

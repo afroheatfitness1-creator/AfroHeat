@@ -44,12 +44,14 @@ The website that was here before this one is kept under the tag `old-site`.
 | Normal opening hours | search for `6AM to 8PM` and `6AM to 12PM`, then `src/hours.js` and `src/parts/gym.json` |
 | Times shown when TeamUp is down | `USUAL` in `src/schedule.js` |
 | Address, map link | search for `Liko Building` and `maps.app.goo.gl`, then `src/parts/gym.json` |
-| Coaches' story and photos | `src/parts/coaches.html`, `src/img/` |
-| "Look around" photos | `src/parts/look.html`, `src/img/look/` |
+| Coaches' story, photos and certification cards | `src/parts/coaches.html`, `src/img/` |
+| Transformations photos | `src/parts/transformations.html`, `src/img/transformations/` |
+| The four photos on the home page | `src/parts/deck.html`, cropped in `src/img/deck/` so the subject is on the left: the next card covers the right side |
+| Gallery photos | `src/parts/gallery.html`, `src/img/gallery/` |
 | Colours of the 3D home page sections | `BG` and `FILL` in `src/main.js` |
 | Picture shown when a link is shared | `tools/share-picture.mjs` explains how |
 
-Pages can use these placeholders: `{{part:name}}` puts in `src/parts/name.html`, `{{wa:Your message}}` makes a WhatsApp link with that message, `{{ask}}` is the general WhatsApp question.
+Pages can use these placeholders: `{{part:name}}` puts in `src/parts/name.html`, `{{wa:Your message}}` makes a WhatsApp link with that message, `{{ask}}` is the general WhatsApp question, `{{trial}}` is the Get a Free Trial button.
 
 To add a page, copy a file in `src/pages/`, change the first line, and add it to `NAV` in `src/layout.mjs` if it belongs in the menu. The sitemap updates itself.
 
@@ -72,7 +74,7 @@ src/rooms.js         3D: gym floor, studio, kickboxing
 src/comfort.js       3D: glam room, massage room, children's room
 src/building.js      3D: Liko Building at the end
 src/space.js, people.js, kit.js    3D: equipment, figures, helpers
-src/coaches.js       coaches scene, photo strips, film
+src/coaches.js       coaches scene and cards, film
 test/                the checks behind npm test
 vercel.json          Vercel settings and the addresses of the old site (/services, /events, /contact)
 ```
@@ -98,9 +100,11 @@ Links, the sharing picture and the sitemap use `https://www.afroheatfitness.com`
 
 ## Content rules from the gym
 
-- The free trial is offered in four places: the first button on the home page, the Gym Floor button and the Glam Room button (`src/pages/index.html`), and the last line of the price picker (`src/parts/plans.html`). Offers change with the season, so when the trial stops, change all four. The trial is one gym visit and one class.
+- "Get a Free Trial" is the main button on every page. Its text and WhatsApp message are two lines, `OFFER` and `OFFER_MESSAGE`, in `src/layout.mjs`. Offers change with the season, so when the trial stops, change those two lines and the last line of the price picker (`src/parts/plans.html`). The trial is one gym visit and one class.
 - "Gym-only access" does not include classes.
 - The Build Muscle Burn Fat program (BUMBUFA) is the membership with the gym and the classes. It used to be called "Gym plus class pass".
+- The coaches' cards list only what their certificates and CVs say. Hamrawit's ISSA certificate ends in August 2027, Fre's two in May 2028: update the cards when they are renewed.
+- Only use photos of the new gym (Liko Building).
 - Only use photos of members who agreed to be on the website.
 - The About page says AfroHeat started "eight years ago", written at the end of 2026. Raise the number each year, in `src/parts/coaches.html` and `src/pages/about.html`.
 

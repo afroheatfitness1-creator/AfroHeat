@@ -1,7 +1,7 @@
 // Membership prices: the one place to change them. The home page, the prices page and the WhatsApp messages all read from here.
 export const PLANS = {
   gym: { name: 'Gym-only access', p: [12000, 32400, 61200, 100800], base: ['Gym floor access'] },
-  muscle: { name: 'Build Muscle, Burn Fat', also: 'gym and classes', p: [18000, 45900, 70200, 113000], base: ['Gym floor and group classes', 'A workout plan made for you', 'Progress tracking', 'Nutrition guidance'] }
+  muscle: { name: 'Build Muscle, Burn Fat', also: 'gym and classes', p: [18000, 45900, 70200, 113000], pause: true, base: ['Gym floor and group classes', 'A workout plan made for you', 'Progress tracking', 'Nutrition guidance'] }
 };
 export const MONTHS = [1, 3, 6, 12], TERMS = ['1 month', '3 months', '6 months', '1 year'];
 export const PAUSE = ['Pause options', 'Pause up to 2 weeks', 'Pause up to 1 month', 'Pause up to 3 months'];
@@ -18,7 +18,7 @@ export function startPlans(onPick) {
     $('#join').href = whatsapp(`Hi AfroHeat, I would like to join. My plan: ${P.name}${P.also ? ` (${P.also})` : ''}, ${TERMS[k]} (${fmt(total)} ETB).`);
     $('#total').textContent = fmt(total);
     $('#per').textContent = k ? `About ${fmt(total / MONTHS[k])} ETB a month. You save ${fmt(P.p[0] * MONTHS[k] - total)} ETB${k === 3 ? ' with our special yearly discount' : ''}.` : 'Perfect for getting started.';
-    $('#incl').innerHTML = [...P.base, PAUSE[k], 'Women-only environment'].map(t => `<li>${t}</li>`).join('');
+    $('#incl').innerHTML = [...P.base, ...(P.pause ? [PAUSE[k]] : []), 'Women-only environment'].map(t => `<li>${t}</li>`).join('');
     onPick?.(k);
   };
   $('#plans').addEventListener('change', draw);

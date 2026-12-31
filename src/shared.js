@@ -21,7 +21,7 @@ export function startShared() {
 
   const open = $('#open');
   let closed; // the days TeamUp leaves empty, once it has answered
-  const hours = () => { if (open) open.textContent = doorText(Date.now(), closed); };
+  const hours = () => { if (!open) return; const text = doorText(Date.now(), closed); open.textContent = text; open.classList.toggle('now', text.startsWith('Open')); }; // lime only while the door is open
   if (open) { hours(); setInterval(hours, 60000); }
 
   startSchedule({

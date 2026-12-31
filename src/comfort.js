@@ -165,12 +165,12 @@ export function massage() {
 
 /* ---------- children's room ---------- */
 function rainbow(c, w, h) {
-  const x = w * .5, y = h * .72; ['#ee6449', '#f7b733', '#fff1e6', '#ff8fb8', '#a24f88'].forEach((q, i) => { c.strokeStyle = q; c.lineWidth = w * .05; c.beginPath(); c.arc(x, y, w * (.37 - i * .056), Math.PI, 0); c.stroke(); });
+  const x = w * .5, y = h * .72; ['#f60696', '#c0f675', '#fff1e6', '#7a3fc4', '#c0f675'].forEach((q, i) => { c.strokeStyle = q; c.lineWidth = w * .05; c.beginPath(); c.arc(x, y, w * (.37 - i * .056), Math.PI, 0); c.stroke(); });
   c.fillStyle = '#fff'; for (const s of [-1, 1]) { c.beginPath(); for (const [a, b, r] of [[0, 0, .06], [.07, .012, .045], [-.07, .012, .045]]) { c.moveTo(x + s * w * .26 + a * w + r * w, y + b * w); c.arc(x + s * w * .26 + a * w, y + b * w, r * w, 0, 7); } c.fill(); }
   c.fillStyle = '#7b2b86'; for (const [a, b, r] of [[.07, .16, .018], [.93, .14, .02], [.15, .36, .012], [.88, .38, .013], [.5, .1, .016]]) { c.save(); c.translate(a * w, b * h); c.beginPath(); for (let i = 0; i < 10; i++) { const q = i / 10 * TAU - Math.PI / 2, e = (i % 2 ? .45 : 1) * r * w; c.lineTo(Math.cos(q) * e, Math.sin(q) * e); } c.fill(); c.restore(); }
 }
 function tent() {
-  const g = group(), cloth = mat('#fff1e6', 0.9, 0, { side: THREE.DoubleSide }), pink = mat('#ff8fb8', 0.9, 0, { side: THREE.DoubleSide }), W = mat('#c98a4e', 0.7), R = 0.95, H = 2.0, P = i => { const a = (i + .5) * TAU / 5 + Math.PI / 2 - TAU / 10 * 0; return [Math.cos(a) * R, Math.sin(a) * R]; };
+  const g = group(), cloth = mat('#fff1e6', 0.9, 0, { side: THREE.DoubleSide }), pink = mat('#c0f675', 0.9, 0, { side: THREE.DoubleSide }), W = mat('#c98a4e', 0.7), R = 0.95, H = 2.0, P = i => { const a = (i + .5) * TAU / 5 + Math.PI / 2 - TAU / 10 * 0; return [Math.cos(a) * R, Math.sin(a) * R]; };
   const tri = (a, b, c, m) => { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c], 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, .5, 1], 2)); q.computeVertexNormals(); return mesh(q, m); };
   const top = [0, H, 0], front = i => i === 4; // the open side faces the room
   for (let i = 0; i < 5; i++) {
@@ -181,13 +181,13 @@ function tent() {
   g.add(cyl(0.7, 0.7, 0.08, mat('#c9a5ea', 1), 0, 0.05, 0, 30)); return g;
 }
 export function children() {
-  const g = group(), st = group(), COL = ['#ee6449', '#f7b733', '#159488', '#a578d8', '#ff8fb8', '#8fb7ea'];
+  const g = group(), st = group(), COL = ['#f60696', '#c0f675', '#7a3fc4', '#fff1e6', '#ff8fb8', '#b78ae0'];
   g.add(wallArt(4.7, 4.2, rainbow, 0, 2.3, 3.72));
   // foam tiles
-  for (let i = -3; i <= 3; i++) for (let j = 0; j < 5; j++) if (Math.abs(i) < 3 || j > 0) st.add(box(0.86, 0.05, 0.86, mat(['#f7a79a', '#fff1e6', '#c9a5ea', '#f9cf70'][(i + 3 + j * 2) % 4], 0.95), i * 0.88, 0.03, 5.3 + j * 0.88, 0.02));
+  for (let i = -3; i <= 3; i++) for (let j = 0; j < 5; j++) if (Math.abs(i) < 3 || j > 0) st.add(box(0.86, 0.05, 0.86, mat(['#ff8fc4', '#fff1e6', '#c0f675', '#ffc4e0'][(i + 3 + j * 2) % 4], 0.95), i * 0.88, 0.03, 5.3 + j * 0.88, 0.02));
   st.add(at(tent(), -1.75, 0.05, 5.3, 0.45));
   // slide: steps at the back, chute to the front right
-  const sl = group(), y = mat('#f7b733', 0.45), pl = mat('#a24f88', 0.5);
+  const sl = group(), y = mat('#c0f675', 0.45), pl = mat('#7a3fc4', 0.5);
   sl.add(box(0.7, 0.08, 0.62, pl, 0, 1.1, -0.75, 0.03), rot(box(0.6, 0.06, 1.9, y, 0, 0.6, 0.38, 0.03), 0.52)); for (const s of [-1, 1]) sl.add(rot(box(0.07, 0.2, 1.95, y, s * 0.32, 0.68, 0.38, 0.03), 0.52), box(0.08, 1.75, 0.08, pl, s * 0.32, 0.9, -1.0, 0.03), box(0.08, 1.75, 0.08, pl, s * 0.32, 0.9, -0.5, 0.03), rot(cyl(0.03, 0.03, 0.55, pl, s * 0.32, 1.72, -0.75, 10), Math.PI / 2)); for (let i = 0; i < 3; i++) sl.add(box(0.62, 0.06, 0.2, y, 0, 0.3 + i * 0.28, -1.18, 0.02));
   st.add(at(sl, 2.25, 0.05, 5.75, -0.35));
   // blocks, book box, bean bag
@@ -197,8 +197,8 @@ export function children() {
   g.add(bake(st));
   // two children: one builds, one plays with the ball
   const kid = (o, s) => { const p = person(o); p.root.scale.setScalar(s); p.head.scale.setScalar(1.42); p.head.position.y = 0.24; g.add(p.root); return p; };
-  const a = kid({ skin: '#7a4a2e', top: '#f7b733', legs: '#159488', hair: 'puffs', accent: '#ff8fb8' }, 0.88), b = kid({ skin: '#8b5a3a', top: '#ff8fb8', legs: '#7b2b86', hair: 'curls', shoe: '#fff1e6' }, 0.95);
-  const ball = group(sph(0.24, mat('#ee6449', 0.5), 0, 0, 0, 26), rot(tor(0.241, 0.018, mat('#fff1e6', 0.5), 0, 0, 0), Math.PI / 2), tor(0.241, 0.018, mat('#fff1e6', 0.5), 0, 0, 0)); g.add(ball);
+  const a = kid({ skin: '#7a4a2e', top: '#c0f675', legs: '#7a3fc4', hair: 'puffs', accent: '#ff8fb8' }, 0.88), b = kid({ skin: '#8b5a3a', top: '#ff8fb8', legs: '#7b2b86', hair: 'curls', shoe: '#fff1e6' }, 0.95);
+  const ball = group(sph(0.24, mat('#f60696', 0.5), 0, 0, 0, 26), rot(tor(0.241, 0.018, mat('#fff1e6', 0.5), 0, 0, 0), Math.PI / 2), tor(0.241, 0.018, mat('#fff1e6', 0.5), 0, 0, 0)); g.add(ball);
   let up = 0;
   return {
     group: g, hit: [ball, a.root, b.root],

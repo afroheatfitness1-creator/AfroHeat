@@ -58,36 +58,36 @@ export function startFilm(root, { reduced }) {
   addEventListener('scroll', turn, { passive: true }); addEventListener('resize', turn); turn();
 }
 
-/** Three photo strips. Each picture turns to face you as it nears the middle. */
-export function startLook(root, { reduced }) {
-  const strips = [...root.querySelectorAll('.strip')], tabs = [...root.querySelectorAll('.tabs button')];
-  const turn = s => { if (reduced || s.hidden) return; const mid = innerWidth / 2; for (const li of s.children) { const r = li.getBoundingClientRect(), d = clamp((r.left + r.width / 2 - mid) / mid, -1.3, 1.3); li.firstElementChild.style.transform = `perspective(1200px) rotateY(${(-d * 34).toFixed(2)}deg) translateZ(${(-Math.abs(d) * 130).toFixed(1)}px)`; } };
-  const middle = s => { const a = s.children[Math.min(1, s.children.length - 1)]; s.scrollLeft = a.offsetLeft + a.offsetWidth / 2 - s.clientWidth / 2; turn(s); };
-  strips.forEach(s => s.addEventListener('scroll', () => turn(s), { passive: true }));
-  tabs.forEach((t, i) => t.addEventListener('click', () => { tabs.forEach((o, k) => o.setAttribute('aria-pressed', k === i)); strips.forEach((s, k) => { s.hidden = k !== i; }); middle(strips[i]); }));
-  addEventListener('resize', () => strips.forEach(turn));
-  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); middle(strips[0]); } }, { rootMargin: '300px' }).observe(root);
-}
-
 /** With `intro` (the About page) she walks forward by herself as the page opens, and scrolling carries on from there. */
 export function startCoaches(root, { reduced, intro = false }) {
   const $ = s => root.querySelector(s), stage = $('.c-stage'), scene = $('.c-scene'), story = $('.story'), sign = $('.c-sign'), team = $('.c-team');
   $('.c-sign').innerHTML = logoSVG();
   $('.c-wall').insertAdjacentHTML('beforeend', leaves(WALL, 0));
   $('.c-front').innerHTML = leaves(FRONT, 2);
-  const figs = [...root.querySelectorAll('.c-fig')].map(el => ({ el, img: el.querySelector('img'), echo: [...el.querySelectorAll('.echo')] }));
-  const names = [...root.querySelectorAll('.c-names button')];
+  const figs = [...root.querySelectorAll('.c-fig')].map(el => ({ el, img: el.querySelector('img') }));
+  const names = [...root.querySelectorAll('.c-names button')], cards = names.map(n => root.querySelector('#' + n.getAttribute('aria-controls')));
+  /** Opens one coach's card and closes the others; -1 closes them all. */
+  const pick = i => { if (i === picked) return; picked = i; cards.forEach((c, k) => { c.hidden = k !== i; names[k].setAttribute('aria-expanded', k === i); }); rise(); };
+  /** How far she has to rise so that her chin (30% down the picture, 36% in Hamrawit's) stays above her open card. */
+  const rise = () => {
+    if (picked < 0) return;
+    const h = figs[picked].el.offsetHeight * (picked || wide ? 1 : 1.04), near = 1300 / (1300 - (picked ? 20 : -120) - (wide ? 150 : 90)), chin = H - (h * (picked ? .7 : wide ? .6 : .64) - H * .04 + (picked || wide ? 0 : H * .3)) * near;
+    const beside = wide && picked && apart - figs[picked].el.offsetWidth * .25 > cards[picked].offsetWidth / 2;
+    lifts[picked] = beside ? 0 : Math.max(0, (chin - cards[picked].offsetTop + 14) / near);
+  };
 
   let W = 1, H = 1, apart = 0, lift = 0, span = 1, topY = 0, wide = true, near = false, raf = 0, last = 0, shown = -1;
+  const lifts = [0, 0, 0];
   let picked = -1, hover = -1, mx = 0, my = 0;
   let arrived = !intro, here = !intro;
   if (intro) { const go = () => { here = true; }; root.querySelector('.hamrawit img').decode().then(go, go); setTimeout(go, 6000); } // she sets off once her photo has loaded
-  const cur = { q: intro && !reduced ? .07 : 0, mx: 0, my: 0, f: [0, 0, 0] };
+  const cur = { q: intro && !reduced ? .07 : 0, mx: 0, my: 0, f: [0, 0, 0], card: 0 };
 
   function measure() {
     W = stage.clientWidth; H = stage.clientHeight; wide = W / H >= 1.15; topY = root.getBoundingClientRect().top + scrollY; span = Math.max(1, root.offsetHeight - H);
     apart = wide ? W * .275 : Math.min(W * .26, figs[1].el.offsetWidth * .4); // how far Selina and Fre stand from the middle
     lift = wide ? 0 : story.offsetHeight - 80; // on tall screens Hamrawit stands on top of her story
+    rise();
     names.forEach((n, i) => { n.style.left = i ? `calc(50% + ${(i === 1 ? -1 : 1) * Math.max(apart, 128)}px)` : '50%'; });
   }
   const progress = () => { const p = clamp((scrollY - topY) / span); return intro ? lerp(.36, 1, p) : p; };
@@ -105,28 +105,22 @@ export function startCoaches(root, { reduced, intro = false }) {
       } else {
         x = side * lerp(W * .1, apart, c); z = lerp(-2600, 20, c); turn = -side * lerp(34, 8, c);
       }
-      z += f * (wide ? 150 : 90); x -= side * f * W * .02 * (i ? 1 : 0);
+      up += f * cur.card * lifts[i]; z += f * (wide ? 150 : 90); x -= side * f * W * .02 * (i ? 1 : 0);
       const step = Math.sin(c * Math.PI * 5) * (1 - c) * H * .022, breathe = reduced ? 0 : Math.sin(t / 1700 + i * 2) * H * .0022;
       g.el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), ${(step + breathe - up).toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${turn.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       const others = Math.max(...cur.f) * (1 - f) * b;
       g.el.style.opacity = clamp(i ? c * 7 : 1).toFixed(3);
       g.img.style.filter = `brightness(${(lerp(.28, 1, clamp(c * 1.25)) * (1 - others * .3)).toFixed(3)})`;
-      // coloured silhouettes trail behind while she walks, and stay as a slim edge of light
-      const trail = Math.sin(clamp(c) * Math.PI), edge = clamp(c * 2);
-      g.echo.forEach((e, k) => {
-        const dir = i === 0 ? 1 : side, n = k + 1;
-        e.style.transform = `translate3d(${(dir * n * (H * .009 * edge + trail * H * .075) - cur.mx * n * 9).toFixed(1)}px, ${(-trail * n * H * .012).toFixed(1)}px, ${-n * 45}px)`;
-        e.style.opacity = (edge * (k ? .55 : .8)).toFixed(3);
-      });
     });
     const enter = intro ? 1 : clamp((q - .1) / .1), s = enter * (1 - clamp((q - .46) / .08)), m = clamp((q - .7) / .12);
     story.style.opacity = s.toFixed(3); story.style.visibility = s > .02 ? 'visible' : 'hidden';
     story.style.transform = `translate3d(0, ${((1 - enter) * 46 - clamp((q - .46) / .08) * 46).toFixed(1)}px, 0)`;
     sign.style.opacity = ((1 - clamp((q - .62) / .12)) * (wide && innerHeight < 780 ? 1 - s * .88 : 1)).toFixed(3); // the sign goes dark where the heading lights up
-    team.style.opacity = m.toFixed(3); team.style.visibility = m > .02 ? 'visible' : 'hidden';
-    names.forEach((n, i) => { const e = clamp((q - .72 - [0, .03, .06][i]) / .1); n.style.opacity = e.toFixed(3); n.style.translate = `0 ${((1 - e) * 24).toFixed(1)}px`; });
+    team.style.opacity = (m * (1 - cur.card)).toFixed(3); // the title makes way for the open card
+    team.style.visibility = m > .02 ? 'visible' : 'hidden';
+    names.forEach((n, i) => { const e = clamp((q - .72 - [0, .03, .06][i]) / .1); n.style.opacity = e.toFixed(3); n.style.visibility = e > .02 ? 'visible' : 'hidden'; n.style.translate = `0 ${((1 - e) * 24).toFixed(1)}px`; });
     const active = q > .8 ? (picked >= 0 ? picked : hover) : -1;
-    if (active !== shown) { shown = active; names.forEach((n, i) => { n.classList.toggle('on', i === active); n.setAttribute('aria-pressed', i === active); }); }
+    if (active !== shown) { shown = active; names.forEach((n, i) => { n.classList.toggle('on', i === active); }); }
     return active;
   }
 
@@ -137,6 +131,8 @@ export function startCoaches(root, { reduced, intro = false }) {
     if (!arrived) { cur.q = Math.min(want, cur.q + (here ? dt * .13 : 0)); arrived = cur.q > .33 || want > .42; }
     if (arrived || reduced) cur.q = reduced ? (want < .48 ? .36 : 1) : damp(cur.q, want, 6, dt);
     cur.mx = damp(cur.mx, reduced ? 0 : mx, 4, dt); cur.my = damp(cur.my, reduced ? 0 : my, 4, dt);
+    if (cur.q < .75) pick(-1);
+    cur.card = reduced ? +(picked >= 0) : damp(cur.card, +(picked >= 0), 6, dt);
     const active = draw(t);
     cur.f = cur.f.map((v, i) => (reduced ? +(i === active) : damp(v, +(i === active), 6, dt)));
   }
@@ -146,12 +142,15 @@ export function startCoaches(root, { reduced, intro = false }) {
   document.addEventListener('visibilitychange', wake);
   new ResizeObserver(measure).observe(stage); new ResizeObserver(measure).observe(document.body);
 
-  // point at a coach (or tap her, or her name) and she steps closer. Columns, left to right: Selina, Hamrawit, Fre
+  // point at a coach and she steps closer; tap her or her name and her card opens. Columns, left to right: Selina, Hamrawit, Fre
   const column = x => [1, 0, 2][Math.min(2, Math.floor(x / W * 3))];
-  stage.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; hover = column(e.clientX); picked = -1; });
+  stage.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; hover = column(e.clientX); });
   stage.addEventListener('pointerleave', () => { mx = my = 0; hover = -1; });
-  stage.addEventListener('click', e => { if (cur.q < .8 || e.target.closest('a, button')) return; const c = column(e.clientX); picked = picked === c ? -1 : c; });
-  names.forEach((n, i) => { n.addEventListener('click', () => { picked = picked === i ? -1 : i; }); n.addEventListener('focus', () => { if (n.matches(':focus-visible')) picked = i; }); });
+  stage.addEventListener('click', e => { if (cur.q < .8 || e.target.closest('a, button, .c-card')) return; const c = column(e.clientX); pick(picked === c ? -1 : c); });
+  names.forEach((n, i) => { n.addEventListener('click', () => pick(picked === i ? -1 : i)); n.addEventListener('focus', () => { if (n.matches(':focus-visible')) hover = i; }); });
+  const close = () => { const i = picked; pick(-1); if (i >= 0) names[i].focus({ preventScroll: true }); };
+  cards.forEach(c => c.querySelector('.c-close').addEventListener('click', close));
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   measure(); draw(0);
 }

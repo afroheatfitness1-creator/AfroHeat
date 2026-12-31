@@ -4,6 +4,7 @@ import { mat, mesh, box, cyl, sph, group, at, rot, bake, canvasTex } from './kit
 
 const W = 12.6, D = 7.6, G = 2.1, LOW = 1.75, FLOOR = 1.08, N = 12; // ground, two glass floors, twelve flats floors
 export const GYM_FLOOR = G + LOW; // the gym is on the second floor
+export const YAW = 0.42; // how the building is turned in the closing scene
 const TOP = G + LOW * 2 + FLOOR * N;
 
 const plain = (w, h, d, m, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z);
@@ -21,7 +22,7 @@ function wave(h, inset, m, y) {
 
 export function likoBuilding() {
   const g = group(), wall = mat('#f3eaf0', 0.8), shade = mat('#cdbfd2', 0.85), dark = mat('#2b2346', 0.25, 0.2), frame = mat('#4a3f66', 0.6);
-  const lit = mat('#ffd9a0', 0.6, 0, { emissive: '#ffb25c', emissiveIntensity: 0.8 }), pink = mat('#ff9dfb', 0.4, 0, { emissive: '#e23cff', emissiveIntensity: 1.3 });
+  const lit = mat('#ffd9a0', 0.6, 0, { emissive: '#ffb25c', emissiveIntensity: 0.8 }), pink = mat('#a321c9', 0.4, 0, { emissive: '#7d12b0', emissiveIntensity: 0.9 });
   let seed = 3; const glass = () => ((seed = (seed * 73 + 41) % 101) < 24 ? lit : dark);
   const win = (w, h, x, y, z, side) => { const f = group(plain(w + 0.08, h + 0.08, 0.05, frame, 0, 0, 0), plain(w, h, 0.07, glass(), 0, 0, 0), plain(0.04, h, 0.09, frame, 0, 0, 0)); g.add(at(f, x, y, z, side || 0)); };
 
@@ -57,8 +58,13 @@ export function likoBuilding() {
   g.add(plain(7, G - 0.4, 0.08, lit, 0, G / 2 - 0.15, -1.6)); for (const s of [-1, 1]) g.add(plain(1.9, 1.2, 0.08, dark, s * (W / 2 - 1.35), 0.95, 0.01));
 
   const out = group(bake(g));
-  const roof = sign(6.2, 2.9, 768, (c, w, h) => { c.textAlign = 'center'; c.fillStyle = '#25b877'; c.font = `700 ${h * 0.46}px "Inter", sans-serif`; c.fillText('Liko', w / 2, h * 0.44); c.fillText('Building', w / 2, h * 0.9, w * 0.96); });
-  roof.position.set(-W / 2 + 1.9, TOP + 2.75, 0.12); out.add(roof);
+  // its name stands clear above the roof, behind a map pin, and faces the visitor
+  const roof = sign(13.4, 2.5, 1340, (c, w, h) => {
+    const x = h * .4, y = h * .37, r = h * .29;
+    c.fillStyle = '#f60696'; c.beginPath(); c.arc(x, y, r, Math.PI * .86, Math.PI * .14); c.quadraticCurveTo(x + r * .62, y + r * 1.2, x, h * .97); c.quadraticCurveTo(x - r * .62, y + r * 1.2, x - r * .91, y + r * .43); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r * .42, 0, 7); c.fill(); c.textBaseline = 'middle'; c.font = `700 ${h * .64}px "Inter", sans-serif`; c.fillText('Liko Building', h * .84, h * .54, w - h * .9);
+  });
+  roof.position.set(0, TOP + 3.5, 0.4); roof.rotation.y = -YAW; out.add(roof);
   const gold = sign(11.4, 1.15, 1024, (c, w, h) => { c.textAlign = 'center'; c.fillStyle = '#ffc94a'; c.font = `800 ${h * 0.8}px "Inter", sans-serif`; c.fillText('LIKO LUXURY APARTMENTS', w / 2, h * 0.82, w * 0.98); });
   gold.rotation.set(0, -Math.PI / 2, Math.PI / 2, 'YXZ'); gold.position.set(-W / 2 - 0.03, TOP - 6.2, -4.3); out.add(gold);
   return out;

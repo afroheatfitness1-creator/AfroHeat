@@ -208,5 +208,5 @@ export const ROOMS = [
   { make: kickbox, wall: '#f58a72', floor: '#f3b09c' },
   { make: glam, wall: '#efbe9f', floor: '#c98f74', lamp: 12 },
   { make: massage, wall: '#4a1540', floor: '#4a2a26', lamp: 30 },
-  { make: children, wall: '#bfe3dc', floor: '#f3d9c4' }
+  { make: children, wall: '#f6a3cb', floor: '#c0f675' }
 ];

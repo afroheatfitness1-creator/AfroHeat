@@ -2,22 +2,59 @@
       <div class="c-stage">
         <div class="c-scene">
           <div class="c-wall" aria-hidden="true"><div class="c-sign"></div></div>
-          <figure class="c-fig hamrawit" style="--cut:url(/img/hamrawit.webp)"><i class="echo"></i><i class="echo two"></i><img src="/img/hamrawit.webp" alt="Hamrawit Gizaw, founder of AfroHeat, smiling with arms crossed in a black AfroHeat tank top" width="861" height="1085" fetchpriority="high" decoding="async" draggable="false"></figure>
-          <figure class="c-fig selina" style="--cut:url(/img/selina.webp)"><i class="echo"></i><i class="echo two"></i><img src="/img/selina.webp" alt="Coach Selina smiling with arms crossed in a black AfroHeat top" width="746" height="1170" decoding="async" draggable="false"></figure>
-          <figure class="c-fig fre" style="--cut:url(/img/fre.webp)"><i class="echo"></i><i class="echo two"></i><img src="/img/fre.webp" alt="Coach Fre smiling with arms crossed in a black AfroHeat top" width="551" height="1169" decoding="async" draggable="false"></figure>
+          <figure class="c-fig hamrawit"><img src="/img/hamrawit.webp" alt="Hamrawit Gizaw, founder of AfroHeat, smiling with arms crossed in a black AfroHeat tank top" width="861" height="1085" fetchpriority="high" decoding="async" draggable="false"></figure>
+          <figure class="c-fig selina"><img src="/img/selina.webp" alt="Coach Selina smiling with arms crossed in a black AfroHeat top" width="746" height="1170" decoding="async" draggable="false"></figure>
+          <figure class="c-fig fre"><img src="/img/fre.webp" alt="Coach Fre smiling with arms crossed in a black AfroHeat top" width="551" height="1169" decoding="async" draggable="false"></figure>
           <div class="c-front" aria-hidden="true"></div>
         </div>
         <div class="story">
           <h1>Hamrawit saw the gap and built the gym</h1>
           <p>Hamrawit Gizaw came home to Ethiopia after earning degrees in Computer Science and Business Psychology in the US and UK. She found very few fitness spaces made for women, so she became a certified trainer and started AfroHeat in her own home eight years ago.</p>
           <p class="extra">She designs the exercise programs herself, and completed the ISSA CPR and AED certification curriculum. More than workouts, AfroHeat is a community celebrating music, dance and wellness.</p>
-          <p class="links"><a href="/prices">Join Us Today</a> <a target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to train with your coaches.}}">Get in Touch</a></p>
+          <p class="links">{{trial:text}}</p>
         </div>
-        <h2 class="c-team">Meet your coaches</h2>
+        <div class="c-team">
+          <h2>Meet your coaches</h2>
+          <p>Tap a coach to see her certifications</p>
+        </div>
         <div class="c-names">
-          <button type="button" aria-pressed="false">Hamrawit <small>Founder</small></button>
-          <button type="button" aria-pressed="false">Selina <small>Coach</small></button>
-          <button type="button" aria-pressed="false">Fre <small>Coach</small></button>
+          <button type="button" aria-expanded="false" aria-controls="card-hamrawit">Hamrawit <small>Founder</small></button>
+          <button type="button" aria-expanded="false" aria-controls="card-selina">Selina <small>Coach</small></button>
+          <button type="button" aria-expanded="false" aria-controls="card-fre">Fre <small>Coach</small></button>
+        </div>
+        <!-- every line below comes from the coaches' own certificates, CVs and Hamrawit's portfolio; update it when one is renewed -->
+        <div class="c-card founder" id="card-hamrawit" role="region" aria-label="Hamrawit’s achievements and certifications" hidden>
+          <button type="button" class="c-close" aria-label="Close"></button>
+          <h3>Hamrawit Gizaw</h3>
+          <p>Founder, CEO and coach</p>
+          <ul>
+            <li><b>Built AfroHeat over eight years</b> 250+ members and a team of 11</li>
+            <li><b>ISSA certified</b> Group Exercise Instructor (valid until August 2027), CPR and AED</li>
+            <li><b>Trains every coach</b> She signs off each trainer before they lead a class</li>
+            <li><b>Corporate wellness</b> GIZ, Heineken, Nokia Ethiopia and the Australian Embassy</li>
+            <li><b>Featured in the media</b> EBS, ArtsTV, Selamta Magazine and Merha Magazine</li>
+          </ul>
+        </div>
+        <div class="c-card" id="card-selina" role="region" aria-label="Selina’s certifications" hidden>
+          <button type="button" class="c-close" aria-label="Close"></button>
+          <h3>Selina</h3>
+          <p>Gym floor manager, personal trainer and group coach</p>
+          <ul>
+            <li><b>Personal Trainer, Expert Level</b> ExpertRating, July 2026</li>
+            <li><b>B.Sc. degree, Health Officer</b> St. Lideta Health Science College</li>
+          </ul>
+          <p>Over three years of coaching and more than 70 clients. She has also worked as a clinical health and nutrition consultant.</p>
+        </div>
+        <div class="c-card" id="card-fre" role="region" aria-label="Fre’s certifications" hidden>
+          <button type="button" class="c-close" aria-label="Close"></button>
+          <h3>Fre</h3>
+          <p>Assistant general manager, personal trainer and group coach</p>
+          <ul>
+            <li><b>Certified Personal Trainer</b> ISSA, valid until May 2028</li>
+            <li><b>Group Exercise Instructor</b> ISSA, valid until May 2028</li>
+            <li><b>Professional Trainer Mentorship</b> AfroHeat Fitness</li>
+          </ul>
+          <p>Coaching at AfroHeat since 2022, one to one and in group classes.</p>
         </div>
       </div>
     </section>

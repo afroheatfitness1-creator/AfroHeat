@@ -4,8 +4,13 @@ import { whatsapp } from './plans.js';
 
 // The address in the sharing picture, canonical links and sitemap. Set SITE_URL to build for another address.
 export const SITE = process.env.SITE_URL || 'https://www.afroheatfitness.com';
-const NAV = [['/classes', 'Classes'], ['/prices', 'Prices'], ['/studio-rental', 'Studio rental'], ['/about', 'About'], ['/#visit', 'Visit']];
+const NAV = [['/classes', 'Classes'], ['/prices', 'Prices'], ['/about', 'About'], ['/#visit', 'Visit']]; // the menu
+const FOOT = [['/', 'Home'], ['/classes', 'Classes'], ['/prices', 'Prices'], ['/about', 'About']];
 const ASK = whatsapp('Hi AfroHeat, I have a question about joining.');
+// The main button of the whole site. The offer changes with the season: when it does, change these two lines
+const OFFER = 'Get a Free Trial';
+const OFFER_MESSAGE = 'Hi AfroHeat, I would like to get a free trial.';
+const trial = cls => `<a${cls && ` class="${cls}"`} target="_blank" rel="noopener" href="${whatsapp(OFFER_MESSAGE)}">${OFFER}</a>`;
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -14,7 +19,7 @@ const header = path => `<header class="top${path === '/' ? '' : ' over'}">
   <nav id="nav" aria-label="Main">
     ${NAV.map(([u, t]) => `<a href="${u}"${u === path ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ')}
   </nav>
-  ${path === '/prices' ? `<a class="btn small" target="_blank" rel="noopener" href="${ASK}">Get in Touch</a>` : '<a class="btn small" href="/prices">Join Us<span>&nbsp;Today</span></a>'}
+  ${trial('btn small')}
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i></button>
 </header>`;
 
@@ -31,20 +36,24 @@ const SOCIAL = [
   ['LinkedIn', 'https://www.linkedin.com/company/afroheat/', 'M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm1.555 9v11.452h3.564V9zM5.337 3.305a2.064 2.064 0 1 0 0 4.128 2.064 2.064 0 0 0 0-4.128zM9.351 9v11.452h3.558v-5.667c0-1.494.283-2.939 2.136-2.939 1.825 0 1.852 1.709 1.852 3.037v5.569h3.554v-6.286c0-3.085-.666-5.455-4.267-5.455-1.733 0-2.893.95-3.370 1.850h-.046V9z']
 ];
 const social = `<div class="social">${SOCIAL.map(([name, url, d]) => `<a target="_blank" rel="noopener" href="${url}" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg></a>`).join('')}</div>`; // {{social}} in a page
+// the last two lines of every page: {{end}} and {{made}} in a page
+const end = '<p class="foot-end"><span class="mark"></span>© 2026 AfroHeat Fitness</p>';
+const made = '<p class="made"><a target="_blank" rel="noopener" href="https://t.me/franolt?text=Hi%20Fraol%2C%20beautiful%20website!%20Let%27s%20talk%2C%20I%20want%20one%20too.">Made with love by Fraol T</a></p>';
 const foot = `<footer class="foot">
+  <h2>Visit Us</h2>
   <div class="foot-visit">
-    <h2>Visit Us</h2>
     <address>Gazebo, Liko Building, 2nd floor<br>Addis Ababa, Ethiopia</address>
-    <p><span>Monday to Friday 6AM to 8PM<br>Saturday 6AM to 12PM</span></p>
+    <p>Monday to Friday 6AM to 8PM<br>Saturday 6AM to 12PM<br><span class="sunday">Sunday closed</span></p>
     <p class="open" id="open"></p>
     <div class="row">
-      <a class="btn" target="_blank" rel="noopener" href="${ASK}">Get in Touch</a>
-      <a class="btn line" target="_blank" rel="noopener" href="https://maps.app.goo.gl/o5CCeMN2EXn4EkdU8">Find Us on the Map</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/o5CCeMN2EXn4EkdU8">Find Us on the Map</a>
+      <a class="btn line" target="_blank" rel="noopener" href="${whatsapp('Hi AfroHeat, I would like to come and see the gym.')}">Message Us</a>
     </div>
   </div>
-  <nav aria-label="Pages">${[['/', 'Home'], ...NAV.slice(0, 4)].map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
-  <nav aria-label="Contact and social"><a href="tel:+251904242222">+251 90 424 2222</a><a href="mailto:afroheatfitness1@gmail.com">afroheatfitness1@gmail.com</a>${social}<a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSepedOfJ73sJBami1wnX_kzlhiLJDo1hPtrqPQErGeW-fpwzw/viewform">Become an instructor</a></nav>
-  <p class="foot-end"><span class="mark"></span>© 2026 AfroHeat Fitness</p>
+  <nav class="foot-pages" aria-label="Pages">${FOOT.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
+  <nav class="foot-contact" aria-label="Contact and social"><a href="tel:+251904242222">+251 90 424 2222</a><a href="mailto:afroheatfitness1@gmail.com">afroheatfitness1@gmail.com</a><a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSepedOfJ73sJBami1wnX_kzlhiLJDo1hPtrqPQErGeW-fpwzw/viewform">Become an instructor</a>${social}</nav>
+  ${end}
+  ${made}
 </footer>`;
 
 function head(m) {
@@ -86,7 +95,7 @@ export function pages() {
     let body = src.replace(/^<!--.*?-->\n/, '');
     if (!meta.home) body = `${header(meta.path)}\n<main id="main">\n${body.trim()}\n</main>\n${foot}\n${quick}\n`;
     body = body.replace(/\{\{part:([\w-]+)\}\}/g, (_, n) => read(`./parts/${n}.html`).trim())
-      .replace('{{header}}', () => header(meta.path)).replace('{{quick}}', () => quick).replaceAll('{{social}}', () => social).replaceAll('{{ask}}', ASK)
+      .replace('{{header}}', () => header(meta.path)).replace('{{quick}}', () => quick).replaceAll('{{social}}', () => social).replace('{{end}}', () => end).replace('{{made}}', () => made).replaceAll('{{ask}}', ASK).replaceAll('{{trial}}', () => trial('btn')).replaceAll('{{trial:text}}', () => trial(''))
       .replace(/\{\{wa:([^}]+)\}\}/g, (_, text) => whatsapp(text)); // a WhatsApp link with the message already written
     if (/\{\{/.test(body)) throw new Error(`${f}: unknown placeholder`);
     return { path: meta.path, file: meta.home ? 'index.html' : `${meta.path.slice(1)}/index.html`, html: `${head(meta)}${body}<script src="/${meta.home ? 'app' : 'page'}.js"></script>\n</body>\n</html>\n` };

@@ -1,18 +1,18 @@
 import { createWorld } from './world.js';
 import { $, $$, reduced, startShared } from './shared.js';
-import { startTeam, startFilm } from './coaches.js';
+import { startTeam } from './coaches.js';
 import { startTikTok } from './tiktok.js';
 import { startBar } from './plans.js';
 import { lerp, clamp, smooth } from './kit.js';
 
 // these sections moved to their own pages; old links to them still work
-const MOVED = { '#coaches': '/about', '#press': '/about#press', '#look': '/about#look', '#first-visit': '/classes#first-visit' };
+const MOVED = { '#coaches': '/about', '#press': '/about#press', '#look': '/about#gallery', '#first-visit': '/classes#first-visit' };
 if (MOVED[location.hash]) location.replace(MOVED[location.hash]);
 
 const root = document.documentElement, canvas = $('#gym');
 
 /* ---------- backdrop colours, one per stop ---------- */
-const BG = ['#f2c6d8', '#361266', '#1a0733', '#f0694e', '#efc3a8', '#2a1048', '#c4e5de', '#220b38'];
+const BG = ['#f2c6d8', '#361266', '#1a0733', '#f0694e', '#efc3a8', '#2a1048', '#f7b0d2', '#220b38'];
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => `rgb(${rgb(a).map((v, i) => Math.round(lerp(v, rgb(b)[i], t))).join(' ')})`;
 
@@ -58,7 +58,9 @@ function onScroll() {
   // each panel clears before the backdrop turns to the next room's colour, and its text never runs under the header
   const edge = header.offsetHeight - headFade;
   panels.forEach((el, k) => {
-    const o = clamp(1 - (Math.abs(p - k) - .1) / .24); el.style.opacity = o.toFixed(3);
+    let o = clamp(1 - (Math.abs(p - k) - .1) / .24);
+    if (innerWidth / innerHeight < 1.15 && marks[k]) o *= clamp(1 - (y - marks[k][1]) / (innerHeight * .1)); // stacked layout: gone before it slides up over the models
+    el.style.opacity = o.toFixed(3);
     const cut = o ? edge - el.getBoundingClientRect().top : 0;
     el.style.maskImage = cut > 0 && el.getBoundingClientRect().top < -1 ? `linear-gradient(transparent ${cut.toFixed(0)}px, #000 ${(cut + 20).toFixed(0)}px)` : '';
   });
@@ -167,8 +169,14 @@ addEventListener('touchstart', e => { took = loose = false; startY = e.touches[0
 for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { loose = !e.touches.length && !took && Math.abs(e.changedTouches[0].clientY - startY) > 10; settle(); }, { passive: true });
 addEventListener('scroll', settle, { passive: true });
 
+/* ---------- the four photos lie in a pile and fan open like a hand of cards when they come into view ---------- */
+function startDeck(deck) {
+  deck.classList.add('shut');
+  new IntersectionObserver(([e]) => deck.classList.toggle('shut', !e.isIntersecting), { threshold: .45 }).observe(deck);
+}
+
 /* ---------- start ---------- */
-startShared(); startTeam($('.crew'), { reduced }); startFilm($('.film-section'), { reduced }); startTikTok($('.tok'), { reduced }); measure(); onScroll(); loose = true; settle(); // in case she swiped while this was still loading
+startShared(); startTeam($('.crew'), { reduced }); startDeck($('.deck')); startTikTok($('.tok'), { reduced }); measure(); onScroll(); loose = true; settle(); // in case she swiped while this was still loading
 // wall murals are painted with the display face, so wait for it (briefly)
 const font = Promise.all(['900 100px "Anybody Variable"', '700 100px "Inter"'].map(f => document.fonts.load(f)));
 Promise.race([font, new Promise(r => setTimeout(r, 2500))]).finally(() => {

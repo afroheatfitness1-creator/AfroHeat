@@ -15,7 +15,7 @@
       <h1>Ethiopia’s first women’s fitness studio</h1>
       <p class="lead">Located in the heart of Addis Ababa, AfroHeat Fitness offers a variety of classes designed specifically for women’s bodies. We pride ourselves on female-friendly equipment that’s gentle on your skin and an on-site children’s room, so you’re supported and empowered at every stage of life, including motherhood.</p>
       <div class="row">
-        <a class="btn" target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to get a free trial.}}">Get a Free Trial</a>
+        {{trial}}
         <a class="btn line" href="/prices">See Prices</a>
       </div>
       <a class="rating" target="_blank" rel="noopener" href="https://maps.app.goo.gl/o5CCeMN2EXn4EkdU8" aria-label="Rated 4.9 out of 5 stars on Google"><svg viewBox="0 1 108 17.5" aria-hidden="true"><path transform="translate(0)" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L1.5 7.800l5.900-.8z"/><path transform="translate(22)" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L1.5 7.800l5.900-.8z"/><path transform="translate(44)" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L1.5 7.800l5.900-.8z"/><path transform="translate(66)" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L1.5 7.800l5.900-.8z"/><path transform="translate(88)" d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L1.5 7.800l5.900-.8z"/></svg><span><strong>4.9</strong> on Google</span></a>
@@ -30,7 +30,7 @@
       <h3 class="sub">Your machines, without the wait</h3>
       <p class="lead">Squat racks, leg press, Stairmaster, hip abduction &amp; adduction: everything you need without the crowds. Train solo, work with a female personal trainer, or find your gym bestie.</p>
       <div class="row">
-        <a class="btn" target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to get a free trial.}}">Get a Free Trial</a>
+        {{trial}}
         <a class="btn line" href="/prices#gym-only">Sign Up for a Gym Membership</a>
       </div>
     </div>
@@ -38,13 +38,13 @@
 
   <section class="stage room" id="studio" data-ink="#ffe6fb">
     <div class="panel">
-      <h2>Studio</h2>
-      <h3 class="sub">Build Muscle Burn Fat</h3>
+      <h2>Build Muscle, Burn Fat</h2>
       <p class="lead">Our signature program combines the gym floor and group classes with a workout plan made for you, progress tracking and nutrition guidance. Classes run Monday to Saturday.</p>
       <div class="row">
         <a class="btn" target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to join the Build Muscle Burn Fat program.}}">Join the Program</a>
         <a class="btn line" href="/classes#schedule">See the Classes</a>
       </div>
+      <p class="also">Planning a workshop or event? <a href="/studio-rental">Rent the studio.</a></p>
     </div>
   </section>
 
@@ -65,7 +65,7 @@
       <h3 class="sub">Leave ready for anything</h3>
       <p class="lead">The Glam Room is our locker room, with perfect lighting for your makeup. Lock up your things, train, then step out looking like you never broke a sweat.</p>
       <div class="row">
-        <a class="btn" target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to get a free trial.}}">Get a Free Trial</a>
+        {{trial}}
       </div>
     </div>
   </section>
@@ -98,12 +98,12 @@
         <h2>Class Times</h2>
         <h3 class="sub">Pick your hour</h3>
         <p class="lead">Train before work or after it. Members, tap a class to book, or <a href="/classes">see all times</a>.</p>
-        <p class="lead"><strong>New here?</strong> Classes are included in the <a href="/prices#gym-plus">Build Muscle, Burn Fat membership</a>. Message us and we’ll help you start.</p>
-        <div class="row"><a class="btn" href="/prices#gym-plus">Join Us Today</a> <a class="btn line" target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I am new. How do I start with classes?}}">Get in Touch</a></div>
+        <p class="lead"><strong>New here?</strong> Classes are included in the <a href="/prices#gym-plus">Build Muscle, Burn Fat membership</a>. <a target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I am new. How do I start with classes?}}">Message us</a> and we’ll help you start.</p>
+        <div class="row">{{trial}}</div>
       </div>
       <ul id="soon"></ul>
     </section>
-    {{part:film-short}}
+    {{part:deck}}
     <section class="buy" id="membership">
       <div class="buy-text">
         <h2>Prices</h2>
@@ -117,7 +117,7 @@
         <h2>Rated 4.9 on Google by the women who train here</h2>
         <blockquote class="big">“The incredible community, filled with strong, beautiful, and committed women who uplift and motivate each other every step of the way.”<cite>Mari H</cite></blockquote>
         <blockquote>“Not just a gym. This is a sanctuary for self care.”<cite>Mahlet Gizaw, member</cite></blockquote>
-        <div class="row"><a class="btn" href="/prices">Join Us Today</a> <a class="btn line" target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to know more about joining.}}">Get in Touch</a></div>
+        <div class="row">{{trial}}</div>
       </div>
     </section>
   </div>
@@ -128,16 +128,17 @@
       <address>
         <p class="lead">Gazebo, Liko Building, 2nd floor<br>Addis Ababa, Ethiopia</p>
       </address>
-      <p class="hours">Monday to Friday 6AM to 8PM<br>Saturday 6AM to 12PM</p>
+      <p class="hours">Monday to Friday 6AM to 8PM<br>Saturday 6AM to 12PM<br><span class="sunday">Sunday closed</span></p>
       <p class="open" id="open"></p>
       <div class="row">
         <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/o5CCeMN2EXn4EkdU8">Find Us on the Map</a>
         <a class="btn line" target="_blank" rel="noopener" href="{{wa:Hi AfroHeat, I would like to come and see the gym.}}">Message Us</a>
       </div>
-      <p class="mail"><a href="mailto:afroheatfitness1@gmail.com">afroheatfitness1@gmail.com</a></p>
+      <p class="mail"><a href="mailto:afroheatfitness1@gmail.com"><svg viewBox="2 2 20 20" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>afroheatfitness1@gmail.com</a></p>
       {{social}}
+      {{end}}
     </div>
-    <p class="made"><a target="_blank" rel="noopener" href="https://t.me/franolt?text=Hi%20Fraol%2C%20beautiful%20website!%20Let%27s%20talk%2C%20I%20want%20one%20too.">Made with love by Fraol T</a></p>
+    {{made}}
   </section>
 </main>
 {{quick}}

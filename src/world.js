@@ -3,7 +3,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { mat, mesh, box, cyl, group, at, bake, extrude, shapeFrom, lerp, clamp, smooth, damp } from './kit.js';
 import { ROOMS, C } from './rooms.js';
 import { HALF, OUT } from './space.js';
-import { likoBuilding, avenue, GYM_FLOOR } from './building.js';
+import { likoBuilding, avenue, GYM_FLOOR, YAW } from './building.js';
 import { layout } from './logo.js';
 
 const TAU = Math.PI * 2, STEP = HALF * 2, N = ROOMS.length, R0 = 4.2 + OUT, R1 = 11.6 + OUT;
@@ -13,7 +13,7 @@ const stop = (o) => ({ yaw: 0, dist: 16.5 + OUT, h: 5.1, ty: 1.42, tz: 6.9 + OUT
 const STOPS = [
   stop({ yaw: 0.62, dist: 38, h: 20, ty: 1.35, tz: 0, need: 29.8, sun: '#ffd2a0', sunI: 3.4, sunY: 9, sunX: -13 }),
   ...ROOMS.map((_, i) => stop({ yaw: -i * STEP, sunX: -9 + i * 2.9, sunY: 12 + Math.sin((i + 1) / (N + 1) * Math.PI) * 5, sun: ['#ffe2bd', '#fff0dc', '#fff8ee', '#ffe3c8', '#ffb48a', '#fff4e2'][i], up: 0.185, ...({ 1: { sunI: 1.9, hemi: 0.75 }, 3: { sunI: 2.3, hemi: 0.85 }, 4: { sunI: 1.5, hemi: 0.6 } })[i] })),
-  stop({ yaw: -(N - 1) * STEP - 0.62, dist: 61, h: 15.6, tall: 48, ty: 1.4, tz: 0, need: 34, sun: '#b59aff', sunI: 1.25, sunY: 12, sunX: 7, hemi: 0.75, stack: 1, glow: 1, up: 0.243 })
+  stop({ yaw: -(N - 1) * STEP - 0.62, dist: 61, h: 15.6, tall: 54, ty: 1.4, tz: 0, need: 34, sun: '#e9e0ff', sunI: 2.3, sunY: 12, sunX: 7, hemi: 0.75, stack: 1, glow: 1, up: 0.243 })
 ];
 
 export function createWorld(canvas, { reduced }) {
@@ -107,7 +107,7 @@ export function createWorld(canvas, { reduced }) {
   });
 
   /* the rest of the building, only in the closing scene */
-  const tower = group(), YAW = 0.42, STREET = -8.4, DOCK = 0.45; scene.add(tower); // DOCK: the gym's size once it slots into its floor
+  const tower = group(), STREET = -8.4; scene.add(tower);
   tower.add(at(likoBuilding(), 0, 0, -3.4), avenue()); tower.rotation.y = YAW;
   const ground = mesh(new THREE.CircleGeometry(46, 64), new THREE.ShadowMaterial({ opacity: 0.26, color: '#2b0b3a' }), 0, -0.95, 0); ground.rotation.x = -Math.PI / 2; ground.castShadow = false; scene.add(ground);
 
@@ -121,6 +121,7 @@ export function createWorld(canvas, { reduced }) {
 
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function pick(x, y) {
+    if (!table.visible) return null;
     ndc.set(x / W * 2 - 1, -(y / H) * 2 + 1); ray.setFromCamera(ndc, cam);
     const near = Math.round(pos) - 1, list = rooms[near] ? rooms[near].hit : rooms.flatMap(r => r.hit);
     const h = ray.intersectObjects(list, true)[0];
@@ -158,16 +159,15 @@ export function createWorld(canvas, { reduced }) {
     white.emissive.set('#ffd6f3'); white.emissiveIntensity = gl * 0.55;
     const st = smooth(k('stack')); tower.visible = st > 0.01; ground.visible = !tower.visible;
     tower.position.set(0, STREET - (1 - st) * 26, (1 - st) * -24);
-    const out = 0.9 * st, size = lerp(1, DOCK, st); // the round gym slides out of the second floor like a drawer
-    table.scale.setScalar(size); table.position.set(Math.sin(YAW) * out, (STREET + GYM_FLOOR + 0.5) * st, Math.cos(YAW) * out);
+    table.visible = st < 0.3; table.scale.setScalar(Math.max(0.001, 1 - st / 0.3)); // the round gym makes way for the building
 
     // the coin pops up on the roof; in the closing scene it makes way for the full name
     const up = reduced ? 1 : smooth(clamp(intro * 2 - 0.5)) * (1 + 0.12 * Math.sin(clamp(intro * 2 - 0.5) * Math.PI)), gone = smooth(clamp(st / 0.3));
     coin.visible = gone < 1; coin.scale.setScalar(Math.max(0.001, up * (1 - gone))); coin.position.y = 4.84 + PEAK - 0.06; crown.scale.y = Math.max(0.001, 1 - st); coin.rotation.y = sx * 0.08 + (1 - Math.min(1, up)) * -2.4;
     lg.visible = st > 0.25; lg.scale.setScalar(0.15 * Math.max(0.001, smooth(clamp((st - 0.25) / 0.5))));
-    sign.scale.setScalar(lerp(1, 0.78, st)); sign.position.set(table.position.x, lerp(5.35, table.position.y - 1.15, st), 0); sign.rotation.y = sx * 0.08;
+    // the name on the glass front of our floor
+    sign.scale.setScalar(0.78); sign.position.set(Math.sin(YAW) * -1.55, STREET + GYM_FLOOR + 0.52 - (1 - st) * 26, Math.cos(YAW) * -1.55); sign.rotation.y = YAW;
     lt.forEach((l, n) => { l.position.y = Math.sin(t * 1.4 + n * 0.6) * 0.18 * o; });
-    sign.position.z = table.position.z + lerp(1.6, 6.1, st);
 
     rooms.forEach((r, n) => {
       let a = Math.abs(((n * STEP + table.rotation.y) % TAU + TAU * 1.5) % TAU - Math.PI);
