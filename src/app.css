@@ -12,9 +12,8 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; margin: 0; }
-/* the double edge behind photos, from the posters: lime with deep purple on light sections, with warm cream on dark ones */
-:root { --edge1: #c0f675; --edge2: #3c1662; }
-.coaches, .rent-hero, .voices, .tok { --edge2: #ead2ae; }
+/* the double edge behind every photo: pink next to the picture, lime outside it */
+:root { --edge1: #d8155f; --edge2: #c0f675; }
 @view-transition { navigation: auto; }
 html { scroll-behavior: smooth; background: var(--bg); scrollbar-color: var(--ink) var(--bg); }
 body { font: 400 1.0625rem/1.55 var(--text); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -234,9 +233,9 @@ a:is(.slot, .hour).upnext:focus-visible { outline-color: #fff; }
 .film-section { background: #fff3ec; --bg: #fff3ec; --ink: #2a1048; color: var(--ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(4.5rem, 8vw, 7rem) var(--pad); perspective: 1300px; overflow: hidden; scroll-margin-top: 2rem; }
 .film-section h2 { font-size: clamp(2.1rem, 4vw, 4rem); }
 .press-title { grid-column: 1 / -1; }
-.press { grid-column: 1 / -1; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+.press { grid-column: 1 / -1; list-style: none; padding: 0 calc(2 * var(--lip)) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
 .press a { display: grid; gap: .3rem; text-decoration: none; line-height: 1.35; }
-.press img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; margin-bottom: .9rem; transition: transform .45s var(--ease); transform-origin: 0 100%; }
+.press img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; margin-bottom: 1.35rem; transition: transform .45s var(--ease); transform-origin: 0 100%; }
 .press a:hover img { transform: perspective(600px) rotateY(-9deg) translateZ(18px); }
 .press strong { font-weight: 700; }
 .press a:hover span { text-decoration: underline; text-underline-offset: .2em; }
@@ -245,23 +244,23 @@ a:is(.slot, .hour).upnext:focus-visible { outline-color: #fff; }
 /* before and after */
 .change { --bg: #f2c6d8; --ink: #2a1048; background: var(--bg); color: var(--ink); padding: clamp(4rem, 7vw, 6rem) var(--pad); scroll-margin-top: 1.5rem; }
 .change .sub { max-width: 34rem; }
-.change ul { list-style: none; padding: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 21rem)); gap: clamp(1rem, 1.7vw, 1.6rem); padding-right: var(--lip); }
+.change ul { list-style: none; padding: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 21rem)); gap: clamp(1rem, 1.7vw, 1.6rem); padding-right: calc(2 * var(--lip)); }
 .change img { display: block; width: 100%; height: auto; }
 
 /* four photos held like a hand of cards; they fan open as they scroll in */
 .deck { --w: clamp(8.5rem, 15.5vw, 17rem); position: relative; display: block; height: calc(var(--w) * 1.62); }
-.deck img { position: absolute; left: 50%; top: calc(var(--w) * .1); width: var(--w); height: auto; margin-left: calc(var(--w) / -2); border: clamp(.3rem, .5vw, .5rem) solid #d8155f; box-shadow: 0 .4rem 1.4rem rgb(42 16 72 / .3); transform-origin: 50% 130%; rotate: calc(var(--n) * 10deg); translate: calc(var(--n) * var(--w) * .4) 0; transition: rotate .9s var(--ease), translate .9s var(--ease); }
+.deck img { position: absolute; left: 50%; top: calc(var(--w) * .1); width: var(--w); height: auto; margin-left: calc(var(--w) / -2); border: clamp(.3rem, .5vw, .5rem) solid var(--edge1); box-shadow: 0 0 0 clamp(.2rem, .3vw, .3rem) var(--edge2), 0 .4rem 1.4rem rgb(42 16 72 / .3); transform-origin: 50% 130%; rotate: calc(var(--n) * 10deg); translate: calc(var(--n) * var(--w) * .4) 0; transition: rotate .9s var(--ease), translate .9s var(--ease); }
 .deck img:nth-child(1) { --n: -1.5; } .deck img:nth-child(2) { --n: -.5; } .deck img:nth-child(3) { --n: .5; } .deck img:nth-child(4) { --n: 1.5; }
 .deck.shut img { rotate: calc(var(--n) * 1.5deg); translate: 0 0; }
 .deck:not(.shut):hover img { rotate: calc(var(--n) * 11deg); translate: calc(var(--n) * var(--w) * .43) -.4rem; }
 
 /* gallery: a wall of photos, four across on a computer and two on a phone. Wide ones take two places */
 .gallery { --bg: #e6d5f1; --ink: #2a1048; background: var(--bg); color: var(--ink); padding: clamp(4rem, 7vw, 6rem) var(--pad); scroll-margin-top: 1.5rem; }
-.gallery ul { list-style: none; padding: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.7vw, 1.6rem); padding-right: var(--lip); }
+.gallery ul { list-style: none; padding: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.7vw, 1.6rem); padding-right: calc(2 * var(--lip)); }
 .gallery li { place-self: stretch; aspect-ratio: 3 / 4; overflow: hidden; }
 /* smaller photos get one lime edge */
-:root { --lip: clamp(.4rem, .6vw, .6rem); }
-.gallery li, .change img, .press img { box-shadow: var(--lip) var(--lip) 0 #d8155f; }
+:root { --lip: clamp(.3rem, .45vw, .45rem); } /* the width of each colour */
+.gallery li, .change img, .press img { box-shadow: var(--lip) var(--lip) 0 var(--edge1), calc(2 * var(--lip)) calc(2 * var(--lip)) 0 var(--edge2); }
 .deck img, .gallery li, .change img, .press img { background: #3c1662; } /* solid while a photo is still loading */
 .gallery .wide { grid-column: span 2; aspect-ratio: 3 / 2; }
 .gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease); }
@@ -333,7 +332,7 @@ address .lead { font-weight: 700; }
 .tok-feed.loaded iframe { position: static; opacity: 1; }
 .tok-feed.loaded .tok-wait { display: none; }
 @container (max-width: 400px) { .tok-feed::before { height: 391px; } }
-.insta { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; text-decoration: none; box-shadow: 1.1rem 1.1rem 0 var(--edge2), 2.2rem 2.2rem 0 var(--edge1); }
+.insta { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; text-decoration: none; box-shadow: 1.1rem 1.1rem 0 var(--edge1), 2.2rem 2.2rem 0 var(--edge2); }
 .insta-who { display: flex; align-items: center; gap: 1.1rem; min-height: 6.5rem; line-height: 1.4; }
 .insta-who i { flex: none; display: grid; place-items: center; width: 5.5rem; aspect-ratio: 1; border-radius: 50%; color: #8a2b91; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(45deg, #f7b733, #e1306c, #8a2b91) border-box; border: 4px solid transparent; }
 .insta-who svg { width: 62%; }
@@ -347,7 +346,7 @@ address .lead { font-weight: 700; }
 @media (max-width: 760px) {
   .tok-feed, .insta { margin: 0 1.2rem 1.2rem 0; }
   .tok-feed { box-shadow: .6rem .6rem 0 var(--edge1), 1.2rem 1.2rem 0 var(--edge2); }
-  .insta { box-shadow: .6rem .6rem 0 var(--edge2), 1.2rem 1.2rem 0 var(--edge1); padding: 1rem; gap: .9rem; }
+  .insta { box-shadow: .6rem .6rem 0 var(--edge1), 1.2rem 1.2rem 0 var(--edge2); padding: 1rem; gap: .9rem; }
   .insta-who { min-height: 0; gap: .8rem; } .insta-who i { width: 4rem; } .insta-pics { min-height: 9.5rem; }
   .tok-head .row { width: 100%; flex-wrap: nowrap; gap: .4rem; }
   .tok-head .btn { font-size: .93rem; padding-inline: .8rem 1.3rem; white-space: nowrap; }
@@ -380,9 +379,9 @@ address .lead { font-weight: 700; }
 .plate:hover { filter: brightness(1.08); }
 .plate:focus-visible { outline: 3px solid var(--ink); }
 .plate:nth-of-type(1) { height: 61%; --plate: #c0f675; --stripe: #3c1662; color: #2a1048; }
-.plate:nth-of-type(2) { height: 74%; --plate: #d8155f; --stripe: #ead2ae; transition-delay: .05s; }
+.plate:nth-of-type(2) { height: 74%; --plate: #d8155f; --stripe: #f2c6d8; transition-delay: .05s; }
 .plate:nth-of-type(3) { height: 87%; --plate: #4a1a82; --stripe: #ee3a12; transition-delay: .1s; }
-.plate:nth-of-type(4) { height: 100%; --plate: #de2a06; --stripe: #ead2ae; transition-delay: .15s; }
+.plate:nth-of-type(4) { height: 100%; --plate: #de2a06; --stripe: #f2c6d8; transition-delay: .15s; }
 
 /* the same picker on the home page */
 #membership { --bg: #f2c6d8; --ink: #2a1048; min-height: 0; padding-block: clamp(4rem, 7vw, 6rem); scroll-margin-top: 1rem; }
