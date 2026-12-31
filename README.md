@@ -4,6 +4,8 @@ The website of AfroHeat Fitness, the women-only gym in Addis Ababa: https://www.
 
 It is a plain, fast website with a 3D model of the gym on the home page. There is no framework and no database. Class times come live from TeamUp. Vercel hosts it.
 
+Designed and built by **Fraol T** ([@Fraol123](https://github.com/Fraol123)).
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or newer.
@@ -74,7 +76,7 @@ src/rooms.js         3D: gym floor, studio, kickboxing
 src/comfort.js       3D: glam room, massage room, children's room
 src/building.js      3D: Liko Building at the end
 src/space.js, people.js, kit.js    3D: equipment, figures, helpers
-src/coaches.js       coaches scene and cards, film
+src/coaches.js       coaches scene and cards
 test/                the checks behind npm test
 vercel.json          Vercel settings and the addresses of the old site (/services, /events, /contact)
 ```

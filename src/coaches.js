@@ -44,20 +44,6 @@ export function startTeam(root, { reduced }) {
   draw();
 }
 
-/** The film swings to face you as it scrolls in; pressing play swaps the still for the YouTube player. */
-export function startFilm(root, { reduced }) {
-  const film = root.querySelector('.film'), play = root.querySelector('.film-play');
-  play.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/LcfOH3lDKuM?autoplay=1&rel=0&playsinline=1'; f.title = 'The Vision for AfroHeat'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.style.opacity = 0; film.append(f); film.classList.add('loading'); play.disabled = true; // the picture stays until the player is ready
-    f.addEventListener('load', () => { f.style.opacity = 1; film.classList.remove('loading'); play.remove(); f.focus(); }, { once: true });
-  });
-  if (reduced) return;
-  const turn = () => { const r = root.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const e = 1 - smooth((innerHeight - r.top) / (innerHeight * .95)); film.style.transform = `translate3d(${(e * 90).toFixed(1)}px, 0, ${(-e * 420).toFixed(0)}px) rotateY(${(-e * 48).toFixed(2)}deg)`; };
-  addEventListener('scroll', turn, { passive: true }); addEventListener('resize', turn); turn();
-}
-
 /** With `intro` (the About page) she walks forward by herself as the page opens, and scrolling carries on from there. */
 export function startCoaches(root, { reduced, intro = false }) {
   const $ = s => root.querySelector(s), stage = $('.c-stage'), scene = $('.c-scene'), story = $('.story'), sign = $('.c-sign'), team = $('.c-team');

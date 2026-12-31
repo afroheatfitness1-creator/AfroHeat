@@ -230,17 +230,10 @@ a:is(.slot, .hour).upnext:focus-visible { outline-color: #fff; }
 .quotes .big { grid-row: span 3; font: 400 clamp(1.35rem, 2.2vw, 2.1rem)/1.3 var(--text); letter-spacing: -.01em; }
 .quotes .big cite { font: 700 1.05rem/1.4 var(--text); margin-top: 1rem; letter-spacing: 0; }
 
-/* film and press */
+/* the photo cards on the home page and the media list */
 .film-section { background: #fff3ec; --bg: #fff3ec; --ink: #2a1048; color: var(--ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(4.5rem, 8vw, 7rem) var(--pad); perspective: 1300px; overflow: hidden; scroll-margin-top: 2rem; }
 .film-section h2 { font-size: clamp(2.1rem, 4vw, 4rem); }
-.film { position: relative; aspect-ratio: 16 / 9; background: #2a1048; box-shadow: 1.1rem 1.1rem 0 var(--edge1), 2.2rem 2.2rem 0 var(--edge2); margin: 0 2.2rem 2.2rem 0; will-change: transform; }
-.film iframe, .film-play, .film-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.film.loading::after { content: "Starting the film"; position: absolute; left: 1rem; bottom: 1rem; padding: .5rem .9rem; background: #2a1048; color: #ffe9e2; font-weight: 700; }
-.film-play { padding: 0; cursor: pointer; background: none; }
-.film-play span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: clamp(4.5rem, 8vw, 7rem); aspect-ratio: 1; border-radius: 50%; background: #ffe9e2; color: #4a1a82; transition: scale .35s var(--ease); }
-.film-play svg { width: 46%; margin-left: 8%; fill: currentColor; }
-.film-play:hover span { scale: 1.12; }
-.press-title { grid-column: 1 / -1; margin-top: clamp(1rem, 3vw, 2.5rem); font: 600 clamp(1.4rem, 2.2vw, 2rem)/1.2 var(--text); letter-spacing: -.02em; }
+.press-title { grid-column: 1 / -1; }
 .press { grid-column: 1 / -1; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
 .press a { display: grid; gap: .3rem; text-decoration: none; line-height: 1.35; }
 .press img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; margin-bottom: .9rem; transition: transform .45s var(--ease); transform-origin: 0 100%; }
@@ -359,7 +352,7 @@ address .lead { font-weight: 700; }
   .tok-head .row { width: 100%; flex-wrap: nowrap; gap: .4rem; }
   .tok-head .btn { font-size: .93rem; padding-inline: .8rem 1.3rem; white-space: nowrap; }
 }
-/* framed photos on two coloured plates, like the film */
+/* framed photos on two coloured plates */
 .shot { position: relative; padding: 0 1.6rem 1.6rem 0; }
 .shot img { display: block; width: 100%; height: auto; box-shadow: .8rem .8rem 0 var(--edge1), 1.6rem 1.6rem 0 var(--edge2); will-change: transform; }
 
@@ -526,7 +519,6 @@ address .lead { font-weight: 700; }
   .schedule .btn { font-size: .95rem; padding-inline: .9rem 1.3rem; white-space: nowrap; }
   #rent { grid-template-columns: minmax(0, 1fr); }
   .press { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; }
-  .film { box-shadow: .6rem .6rem 0 var(--edge1), 1.2rem 1.2rem 0 var(--edge2); margin: 0 1.2rem 1.2rem 0; }
   .room .row { flex-wrap: nowrap; gap: .5rem; }
   .room .btn { font-size: .86rem; padding-inline: .75rem 1.15rem; white-space: nowrap; }
   .room h2 { font-size: clamp(1.7rem, 7.8vw, 2.6rem); }

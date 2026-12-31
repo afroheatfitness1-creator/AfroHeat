@@ -1,13 +1,12 @@
 // Script for Classes, Prices, About and Studio rental. No 3D engine here, so these pages open fast.
 import { $, $$, reduced, startShared } from './shared.js';
-import { startCoaches, startTeam, startFilm } from './coaches.js';
+import { startCoaches, startTeam } from './coaches.js';
 import { startBar, whatsapp } from './plans.js';
 import { clamp, smooth } from './kit.js';
 
 startShared();
 if ($('#coaches')) startCoaches($('#coaches'), { reduced, intro: true });
 if ($('.crew')) startTeam($('.crew'), { reduced });
-if ($('.film-section')) startFilm($('.film-section'), { reduced });
 
 if ($('#plans')) startBar();
 
