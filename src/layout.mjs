@@ -19,9 +19,8 @@ const header = path => `<header class="top${path === '/' ? '' : ' over'}">
 </header>`;
 
 const quick = `<div class="quick" id="quick" inert>
-  <a class="btn line" href="tel:+251904242222">Call</a>
-  <a class="btn line" href="/prices">Join Us</a>
-  <a class="btn" target="_blank" rel="noopener" href="${ASK}">Get in Touch on WhatsApp</a>
+  <a class="btn" target="_blank" rel="noopener" href="${ASK}">Get in Touch</a>
+  <a class="btn line" href="/#social">Follow Us</a>
 </div>`;
 
 // the social icons in the footer: name, address, drawing
@@ -43,7 +42,7 @@ const foot = `<footer class="foot">
       <a class="btn line" target="_blank" rel="noopener" href="https://maps.app.goo.gl/o5CCeMN2EXn4EkdU8">Find Us on the Map</a>
     </div>
   </div>
-  <nav aria-label="Pages">${[['/', 'Home'], ...NAV.slice(0, 4), ['/#community', 'Events']].map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
+  <nav aria-label="Pages">${[['/', 'Home'], ...NAV.slice(0, 4)].map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
   <nav aria-label="Contact and social"><a href="tel:+251904242222">+251 90 424 2222</a><a href="mailto:afroheatfitness1@gmail.com">afroheatfitness1@gmail.com</a>${social}<a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSepedOfJ73sJBami1wnX_kzlhiLJDo1hPtrqPQErGeW-fpwzw/viewform">Become an instructor</a></nav>
   <p class="foot-end"><span class="mark"></span>© 2026 AfroHeat Fitness</p>
 </footer>`;
@@ -87,7 +86,7 @@ export function pages() {
     let body = src.replace(/^<!--.*?-->\n/, '');
     if (!meta.home) body = `${header(meta.path)}\n<main id="main">\n${body.trim()}\n</main>\n${foot}\n${quick}\n`;
     body = body.replace(/\{\{part:([\w-]+)\}\}/g, (_, n) => read(`./parts/${n}.html`).trim())
-      .replace('{{header}}', () => header(meta.path)).replace('{{quick}}', () => quick).replace('{{social}}', () => social).replaceAll('{{ask}}', ASK)
+      .replace('{{header}}', () => header(meta.path)).replace('{{quick}}', () => quick).replaceAll('{{social}}', () => social).replaceAll('{{ask}}', ASK)
       .replace(/\{\{wa:([^}]+)\}\}/g, (_, text) => whatsapp(text)); // a WhatsApp link with the message already written
     if (/\{\{/.test(body)) throw new Error(`${f}: unknown placeholder`);
     return { path: meta.path, file: meta.home ? 'index.html' : `${meta.path.slice(1)}/index.html`, html: `${head(meta)}${body}<script src="/${meta.home ? 'app' : 'page'}.js"></script>\n</body>\n</html>\n` };

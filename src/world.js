@@ -196,7 +196,8 @@ export function createWorld(canvas, { reduced }) {
     go(v) { target = v; }, setVisible(v) { visible = v; },
     pointer(x, y) { mx = x / W * 2 - 1; my = y / H * 2 - 1; },
     dragStart() { dragging = true; dragV = 0; },
-    dragMove(dx, dt) { const r = dx / W * 3.6; drag += r; dragV = r / Math.max(dt, 0.008); },
+    // by touch inside a room, a swipe across the whole screen turns the gym by one room
+    dragMove(dx, dt, room) { const r = dx / W * (room ? STEP : 3.6); drag += r; dragV = room ? 0 : r / Math.max(dt, 0.008); },
     dragEnd() { dragging = false; dragV = clamp(dragV, -4, 4); }
   };
 }

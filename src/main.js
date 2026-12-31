@@ -48,7 +48,7 @@ function posAt(y) {
   return marks.length - 1;
 }
 let world = null;
-const header = $('.top'), headFade = 16, own = $$('#schedule, #membership');
+const header = $('.top'), headFade = 16, own = $$('#schedule, #membership, #social');
 function onScroll() {
   const y = scrollY, p = posAt(y), i = Math.min(Math.floor(p), BG.length - 2), f = p - i, now = Math.round(p);
   root.style.setProperty('--bg', mix(BG[i], BG[i + 1], smooth((f - .2) / .6)));
@@ -68,7 +68,7 @@ function onScroll() {
     $('.wheel-name').textContent = NAMES[now - 1] || '';
   }
   wheel.classList.toggle('off', p < .5 || p > NAMES.length + .02 || y + innerHeight * .75 > solid[0]);
-  // phones keep call and book within thumb reach, except where the page already offers both
+  // phones keep Get in Touch and Follow Us within thumb reach, except where the page already offers them
   const busy = p < .5 || y + innerHeight * .6 > solid[1] || own.some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight * .7 && r.bottom > innerHeight * .4; });
   $('#quick').classList.toggle('show', !busy); $('#quick').inert = busy;
   world?.setVisible(!(y > solid[0] && y + innerHeight < solid[1]));
@@ -91,12 +91,17 @@ addEventListener('pointermove', e => {
   if (e.pointerType !== 'touch') world.pointer(e.clientX, e.clientY);
   if (down) {
     if (!down.moved && Math.abs(e.clientX - down.x) > 6) { down.moved = true; world.dragStart(); canvas.classList.add('held'); $('#drag-hint').style.visibility = 'hidden'; }
-    if (down.moved) { world.dragMove(e.clientX - down.lx, (e.timeStamp - down.t) / 1000); down.lx = e.clientX; down.t = e.timeStamp; }
+    if (down.moved) { world.dragMove(e.clientX - down.lx, (e.timeStamp - down.t) / 1000, down.touch && current > 0); down.lx = e.clientX; down.t = e.timeStamp; }
   } else if (e.target === canvas) canvas.classList.toggle('hot', !!world.pick(e.clientX, e.clientY));
 });
 const release = e => {
   if (!down) return;
-  if (down.moved) world?.dragEnd();
+  if (down.moved) {
+    world?.dragEnd();
+    // on a phone, a sideways swipe turns the round gym to the next room or back to the one before
+    const dx = e.clientX - down.x, next = current + (dx < 0 ? 1 : -1);
+    if (down.touch && e.type === 'pointerup' && Math.abs(dx) > 40 && current > 0 && next > 0 && next <= NAMES.length) stages[next].scrollIntoView();
+  }
   else if (e.type === 'pointerup' && world && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6) {
     const h = world.pick(e.clientX, e.clientY);
     if (h?.hero) stages[h.room + 1].scrollIntoView();
@@ -106,8 +111,64 @@ const release = e => {
 };
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
 
+/* ---------- phones: one swipe up or down moves exactly one room ----------
+   In the rooms the page follows the finger from here and then slides to the next stop, so the phone's own
+   scrolling never stops halfway. The long sections below scroll as usual. */
+const phone = matchMedia('(hover: none) and (pointer: coarse)');
+const slide = top => scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+const starts = () => [...marks.slice(0, -1).map(m => m[0]), solid[0]]; // the hero, each room, then the page below
+let swipe = null, took = false, loose = false, startY = 0, rest = 0;
+/** The stop we are at. Past halfway to the next one counts as there, so two quick swipes move two rooms. */
+function stopAt(y) {
+  const s = starts(), i = s.findLastIndex(m => y >= m - 4);
+  return i < s.length - 1 && y - marks[i][1] > (s[i + 1] - marks[i][1]) / 2 ? i + 1 : Math.max(i, 0);
+}
+function swipeStart(e) {
+  swipe = null;
+  if (!phone.matches || e.touches.length > 1 || scrollY > solid[0] + 4) return;
+  const t = e.touches[0], i = stopAt(scrollY), s = starts(), below = i === s.length - 1;
+  swipe = { x: t.clientX, y: t.clientY, from: scrollY, i, s, head: s[i], tail: below ? s[i] : marks[i][1], below, way: '' };
+}
+function swipeMove(e) {
+  if (!swipe) return;
+  if (e.touches.length > 1 || !e.cancelable) { swipe = null; return; }
+  const w = swipe, t = e.touches[0], dy = w.y - t.clientY, dx = w.x - t.clientX;
+  if (!w.way) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 3) return;
+    w.way = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
+    // leave it to the phone: pulling down at the very top, reading a room taller than the screen, and the page below
+    const reading = dy > 0 ? w.from >= w.head - 4 && w.from < w.tail - 60 : w.from > w.head + 60 && w.from <= w.tail + 4;
+    if (w.way === 'y' && (reading || (dy > 0 ? w.below : w.i === 0 && w.from < 4))) { swipe = null; return; }
+    if (w.way === 'y' && down) { if (down.moved) world?.dragEnd(); down = null; canvas.classList.remove('held'); }
+  }
+  e.preventDefault();
+  if (w.way === 'y') scrollTo({ top: clamp(w.from + dy, w.s[Math.max(0, w.i - 1)], w.s[Math.min(w.s.length - 1, w.i + 1)]), behavior: 'instant' });
+}
+function swipeEnd(e) {
+  const w = swipe; swipe = null;
+  if (w?.way !== 'y') return;
+  took = true;
+  const dy = w.y - e.changedTouches[0].clientY;
+  if (e.type === 'touchcancel' || Math.abs(dy) < 30) slide(w.s[w.i]);
+  else if (dy > 0) slide(w.s[w.i + 1] ?? w.s[w.i]);
+  else slide(w.from > w.tail + 4 ? w.head : w.s[Math.max(0, w.i - 1)]);
+}
+for (const el of [canvas, wheel, $('#schedule'), ...panels.slice(0, -1)]) {
+  el.addEventListener('touchstart', swipeStart, { passive: true }); el.addEventListener('touchmove', swipeMove, { passive: false });
+  el.addEventListener('touchend', swipeEnd); el.addEventListener('touchcancel', swipeEnd);
+}
+// a long scroll up from the page below can still stop between two rooms: finish the move to the nearer one.
+// Only after a finger scroll the phone did itself (loose), so it never cuts short a jump from the colour wheel or a link
+const settle = () => {
+  clearTimeout(rest);
+  if (phone.matches && loose) rest = setTimeout(() => { const y = scrollY, i = stopAt(y); if (y < solid[0] - 2 && (y < starts()[i] - 2 || y > marks[i][1] + 2)) slide(y < starts()[i] ? starts()[i] : marks[i][1]); }, 180);
+};
+addEventListener('touchstart', e => { took = loose = false; startY = e.touches[0].clientY; clearTimeout(rest); }, { passive: true });
+for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { loose = !e.touches.length && !took && Math.abs(e.changedTouches[0].clientY - startY) > 10; settle(); }, { passive: true });
+addEventListener('scroll', settle, { passive: true });
+
 /* ---------- start ---------- */
-startShared(); startTeam($('.crew'), { reduced }); startFilm($('.film-section'), { reduced }); startTikTok($('.tok'), { reduced }); measure(); onScroll();
+startShared(); startTeam($('.crew'), { reduced }); startFilm($('.film-section'), { reduced }); startTikTok($('.tok'), { reduced }); measure(); onScroll(); loose = true; settle(); // in case she swiped while this was still loading
 // wall murals are painted with the display face, so wait for it (briefly)
 const font = Promise.all(['900 100px "Anybody Variable"', '700 100px "Inter"'].map(f => document.fonts.load(f)));
 Promise.race([font, new Promise(r => setTimeout(r, 2500))]).finally(() => {
