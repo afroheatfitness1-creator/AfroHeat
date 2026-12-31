@@ -34,7 +34,7 @@ const SOCIAL = [
 const social = `<div class="social">${SOCIAL.map(([name, url, d]) => `<a target="_blank" rel="noopener" href="${url}" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg></a>`).join('')}</div>`; // {{social}} in a page
 const foot = `<footer class="foot">
   <div class="foot-visit">
-    <h2>Come and see it</h2>
+    <h2>Visit Us</h2>
     <address>Gazebo, Liko Building, 2nd floor<br>Addis Ababa, Ethiopia</address>
     <p><span>Monday to Friday 6AM to 8PM<br>Saturday 6AM to 12PM</span></p>
     <p class="open" id="open"></p>
