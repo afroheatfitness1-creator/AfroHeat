@@ -11,7 +11,7 @@ const TAU = Math.PI * 2, STEP = HALF * 2, N = ROOMS.length, R0 = 4.2 + OUT, R1 =
 // Camera and light for each scroll stop: hero, one per room, finale.
 const stop = (o) => ({ yaw: 0, dist: 16.5 + OUT, h: 5.1, ty: 1.42, tz: 6.9 + OUT, need: 9.6, sun: '#fff0dc', sunI: 3.1, sunY: 14, sunX: -9, hemi: 1.05, stack: 0, glow: 0, up: 0.235, ...o });
 const STOPS = [
-  stop({ yaw: 0.62, dist: 38, h: 20, ty: 0.7, tz: 0, need: 28.5, sun: '#ffd2a0', sunI: 3.4, sunY: 9, sunX: -13 }),
+  stop({ yaw: 0.62, dist: 38, h: 20, ty: 1.35, tz: 0, need: 29.8, sun: '#ffd2a0', sunI: 3.4, sunY: 9, sunX: -13 }),
   ...ROOMS.map((_, i) => stop({ yaw: -i * STEP, sunX: -9 + i * 2.9, sunY: 12 + Math.sin((i + 1) / (N + 1) * Math.PI) * 5, sun: ['#ffe2bd', '#fff0dc', '#fff8ee', '#ffe3c8', '#ffb48a', '#fff4e2'][i], up: 0.185, ...({ 1: { sunI: 1.9, hemi: 0.75 }, 3: { sunI: 2.3, hemi: 0.85 }, 4: { sunI: 1.5, hemi: 0.6 } })[i] })),
   stop({ yaw: -(N - 1) * STEP - 0.62, dist: 61, h: 15.6, tall: 48, ty: 1.4, tz: 0, need: 34, sun: '#b59aff', sunI: 1.25, sunY: 12, sunX: 7, hemi: 0.75, stack: 1, glow: 1, up: 0.243 })
 ];
@@ -58,18 +58,22 @@ export function createWorld(canvas, { reduced }) {
     }
     shell.add(b);
   });
-  // flat roof and plinth
-  const core = d => { const p = [], r = (d + OUT) / Math.cos(HALF); for (let i = 0; i < N; i++) { const a = i * STEP + STEP / 2; p.push([Math.sin(a) * r, Math.cos(a) * r]); } return shapeFrom(p); };
-  const ROOF = '#220b38'; // the poster's dark purple: same family as the round base, a step darker, so the white name stands out
-  const cap = extrude(core(3.85), 0.2, mat(ROOF, 0.85), 0.05); cap.rotation.x = -Math.PI / 2; cap.position.y = 4.62; shell.add(cap);
-  const deck = extrude(core(3.45), 0.06, mat(ROOF, 0.85)); deck.rotation.x = -Math.PI / 2; deck.position.y = 4.86; shell.add(deck);
+  // round roof and round plinth, in the same purple
+  shell.add(cyl(6.12, 6.12, 0.24, mat('#3c1662', 0.8), 0, 4.72, 0, 96));
   shell.add(cyl(R1 + 0.25, R1 + 0.25, 0.6, mat('#3c1662', 0.8), 0, -0.63, 0, 96));
   table.add(bake(shell));
+  // the roof rises in the same soft curve as the walls, to a peak in the exact middle where the logo stands
+  const PEAK = 2.55, crown = group(); crown.position.y = 4.84; table.add(crown);
+  {
+    const curve = []; for (let i = 0; i <= 56; i++) { const x = i / 56; curve.push(new THREE.Vector2(6.12 - 5.92 * x, PEAK * Math.pow(x, 1.9))); }
+    curve.push(new THREE.Vector2(0.1, PEAK + 0.05), new THREE.Vector2(0, PEAK + 0.06));
+    crown.add(mesh(new THREE.LatheGeometry(curve, 96), mat('#4a1a82', 0.62)));
+  }
 
-  /* the sign: raised white letters with a pink glow, as on their own wall */
+  /* the name: raised white letters with a pink glow, as on their own wall. Shown in the closing scene */
   const sign = group(); scene.add(sign);
   const { letters, width } = layout(), white = mat('#fffaf5', 0.5), glow = new THREE.MeshStandardMaterial({ color: '#ff3fa4', emissive: '#ff2d98', emissiveIntensity: 0.9 });
-  const lg = group(), hg = group(), lt = [];
+  const lg = group(), lt = [];
   letters.forEach(ps => {
     const cx = (Math.min(...ps.flatMap(p => p.o.map(q => q[0]))) + Math.max(...ps.flatMap(p => p.o.map(q => q[0])))) / 2;
     const g = group();
@@ -80,8 +84,19 @@ export function createWorld(canvas, { reduced }) {
     }
     const b = bake(g); b.position.x = cx - width / 2; lt.push(b); lg.add(b);
   });
-  lg.scale.setScalar(0.15); sign.add(lg, hg);
+  sign.add(lg);
 
+  /* the round logo on the roof: a hollow white ring with the purple A standing in the middle. It always faces the
+     visitor. The peak lifts it so the whole A is seen against the sky and not against the roof */
+  const coin = group(), CR = 2.45; scene.add(coin);
+  {
+    const white = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5, emissive: '#f6efff', emissiveIntensity: 0.34 }), k = 0.1375 * CR;
+    const ring = mesh(new THREE.TorusGeometry(CR, 0.155, 24, 128), white);
+    const [A] = letters[0], mid = o => o.map(([x, y]) => [x - 4.275, y - 5]), a = extrude(shapeFrom(mid(A.o), mid(A.h)), 0.4 / k, mat('#4a1a82', 0.6), 0.1);
+    a.scale.setScalar(k); a.position.set(0, 0.08 * CR, -0.2);
+    const c = group(ring, a); c.position.y = CR + 0.05; c.rotation.x = -0.1;
+    coin.add(bake(group(c)));
+  }
   /* rooms */
   const rooms = ROOMS.map((r, i) => {
     const room = r.make(); room.group.rotation.y = i * STEP; room.group.position.set(Math.sin(i * STEP) * OUT, 0, Math.cos(i * STEP) * OUT); table.add(room.group);
@@ -146,9 +161,12 @@ export function createWorld(canvas, { reduced }) {
     const out = 0.9 * st, size = lerp(1, DOCK, st); // the round gym slides out of the second floor like a drawer
     table.scale.setScalar(size); table.position.set(Math.sin(YAW) * out, (STREET + GYM_FLOOR + 0.5) * st, Math.cos(YAW) * out);
 
-    // letters rise from the roof and settle
+    // the coin pops up on the roof; in the closing scene it makes way for the full name
+    const up = reduced ? 1 : smooth(clamp(intro * 2 - 0.5)) * (1 + 0.12 * Math.sin(clamp(intro * 2 - 0.5) * Math.PI)), gone = smooth(clamp(st / 0.3));
+    coin.visible = gone < 1; coin.scale.setScalar(Math.max(0.001, up * (1 - gone))); coin.position.y = 4.84 + PEAK - 0.06; crown.scale.y = Math.max(0.001, 1 - st); coin.rotation.y = sx * 0.08 + (1 - Math.min(1, up)) * -2.4;
+    lg.visible = st > 0.25; lg.scale.setScalar(0.15 * Math.max(0.001, smooth(clamp((st - 0.25) / 0.5))));
     sign.scale.setScalar(lerp(1, 0.78, st)); sign.position.set(table.position.x, lerp(5.35, table.position.y - 1.15, st), 0); sign.rotation.y = sx * 0.08;
-    lt.forEach((l, n) => { const e = smooth(clamp(intro * 2.4 - 0.5 - n * 0.09)); l.position.y = (1 - e) * -13 + Math.sin(t * 1.4 + n * 0.6) * 0.18 * o; l.rotation.x = (1 - e) * -1.2; });
+    lt.forEach((l, n) => { l.position.y = Math.sin(t * 1.4 + n * 0.6) * 0.18 * o; });
     sign.position.z = table.position.z + lerp(1.6, 6.1, st);
 
     rooms.forEach((r, n) => {

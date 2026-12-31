@@ -98,7 +98,7 @@ Links, the sharing picture and the sitemap use `https://www.afroheatfitness.com`
 
 ## Content rules from the gym
 
-- Do not promise a free trial or offer anywhere except the Gym Floor button. Offers change with the season.
+- The free trial is offered in three places: the first button on the home page, the Gym Floor button and the Glam Room button. Offers change with the season, so when the trial stops, change all three in `src/pages/index.html`.
 - "Gym only access" does not include classes.
 - The Build Muscle Burn Fat program (BUMBUFA) is the same as "Gym plus class pass".
 - Only use photos of members who agreed to be on the website.
