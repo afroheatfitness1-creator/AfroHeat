@@ -39,7 +39,7 @@ The website that was here before this one is kept under the tag `old-site`.
 | WhatsApp number | `whatsapp` in `src/plans.js` (one place) |
 | Phone number for calls | search the project for `904242222` and `90 424 2222` |
 | Text on a page | `src/pages/<page>.html` |
-| Page title and Google description | the first line of `src/pages/<page>.html` |
+| Page title and Google description | the first line of `src/pages/<page>.html`; `share` and `shareText` there are the title and text shown when the link is shared |
 | Menu, header, footer, phone buttons | `src/layout.mjs` |
 | Class times, coaches of a class, free places | **TeamUp**, not here |
 | Close for a holiday | cancel all of that day's classes in **TeamUp**, not here |
