@@ -12,7 +12,7 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; margin: 0; }
-/* the double edge behind every photo: pink next to the picture, lime outside it */
+/* the double edge behind every photo: pink next to the picture, lime outside it (the four fanned photos on the home page have pink only) */
 :root { --edge1: #d8155f; --edge2: #c0f675; }
 @view-transition { navigation: auto; }
 html { scroll-behavior: smooth; background: var(--bg); scrollbar-color: var(--ink) var(--bg); }
@@ -249,7 +249,7 @@ a:is(.slot, .hour).upnext:focus-visible { outline-color: #fff; }
 
 /* four photos held like a hand of cards; they fan open as they scroll in */
 .deck { --w: clamp(8.5rem, 15.5vw, 17rem); position: relative; display: block; height: calc(var(--w) * 1.62); }
-.deck img { position: absolute; left: 50%; top: calc(var(--w) * .1); width: var(--w); height: auto; margin-left: calc(var(--w) / -2); border: clamp(.3rem, .5vw, .5rem) solid var(--edge1); box-shadow: 0 0 0 clamp(.2rem, .3vw, .3rem) var(--edge2), 0 .4rem 1.4rem rgb(42 16 72 / .3); transform-origin: 50% 130%; rotate: calc(var(--n) * 10deg); translate: calc(var(--n) * var(--w) * .4) 0; transition: rotate .9s var(--ease), translate .9s var(--ease); }
+.deck img { position: absolute; left: 50%; top: calc(var(--w) * .1); width: var(--w); height: auto; margin-left: calc(var(--w) / -2); border: clamp(.3rem, .5vw, .5rem) solid var(--edge1); box-shadow: 0 .4rem 1.4rem rgb(42 16 72 / .3); transform-origin: 50% 130%; rotate: calc(var(--n) * 10deg); translate: calc(var(--n) * var(--w) * .4) 0; transition: rotate .9s var(--ease), translate .9s var(--ease); }
 .deck img:nth-child(1) { --n: -1.5; } .deck img:nth-child(2) { --n: -.5; } .deck img:nth-child(3) { --n: .5; } .deck img:nth-child(4) { --n: 1.5; }
 .deck.shut img { rotate: calc(var(--n) * 1.5deg); translate: 0 0; }
 .deck:not(.shut):hover img { rotate: calc(var(--n) * 11deg); translate: calc(var(--n) * var(--w) * .43) -.4rem; }
