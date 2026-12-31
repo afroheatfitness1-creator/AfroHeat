@@ -71,7 +71,7 @@ function head(m) {
 <meta property="og:url" content="${SITE}${m.path}">
 <meta property="og:title" content="${attr(m.share || m.title)}">
 <meta property="og:description" content="${attr(m.shareText || m.description)}">
-<meta property="og:image" content="${SITE}/img/share-4.jpg">
+<meta property="og:image" content="${SITE}/img/share-5.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
