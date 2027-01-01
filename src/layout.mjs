@@ -37,7 +37,7 @@ const SOCIAL = [
 ];
 const social = `<div class="social">${SOCIAL.map(([name, url, d]) => `<a target="_blank" rel="noopener" href="${url}" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg></a>`).join('')}</div>`; // {{social}} in a page
 // the last two lines of every page: {{end}} and {{made}} in a page
-const end = '<p class="foot-end"><span class="mark"></span>© 2026 AfroHeat Fitness</p>';
+const end = '<p class="foot-end"><span class="mark"></span>© 2027 AfroHeat Fitness</p>';
 const made = '<p class="made"><a target="_blank" rel="noopener" href="https://t.me/franolt?text=Hi%20Fraol%2C%20beautiful%20website!%20Let%27s%20talk%2C%20I%20want%20one%20too.">Made with love by Fraol T</a></p>';
 const foot = `<footer class="foot">
   <h2>Visit Us</h2>
