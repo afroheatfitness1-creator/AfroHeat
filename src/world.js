@@ -112,10 +112,12 @@ export function createWorld(canvas, { reduced }) {
   const ground = mesh(new THREE.CircleGeometry(46, 64), new THREE.ShadowMaterial({ opacity: 0.26, color: '#2b0b3a' }), 0, -0.95, 0); ground.rotation.x = -Math.PI / 2; ground.castShadow = false; scene.add(ground);
 
   /* state */
-  let W = 1, H = 1, target = 0, pos = 0, spin = 0, drag = 0, dragV = 0, mx = 0, my = 0, sx = 0, sy = 0, visible = true, t = 0, ratio = Math.min(devicePixelRatio || 1, 1.75), slow = 0, intro = reduced ? 1 : 0;
+  let W = 1, H = 1, S = 1, target = 0, pos = 0, spin = 0, drag = 0, dragV = 0, mx = 0, my = 0, sx = 0, sy = 0, visible = true, t = 0, ratio = Math.min(devicePixelRatio || 1, 1.75), slow = 0, intro = reduced ? 1 : 0;
   const col = new THREE.Color(), col2 = new THREE.Color();
+  // S: the height while the browser bar is open. On phones the text is placed by it, so the gym is too: a shrinking bar moves neither
+  const small = document.createElement('i'); small.className = 'svh'; document.body.append(small);
   function resize() {
-    W = innerWidth; H = innerHeight; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); cam.aspect = W / H;
+    W = innerWidth; H = innerHeight; S = Math.min(H, small.offsetHeight || H); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); cam.aspect = W / H;
   }
   resize(); addEventListener('resize', resize);
 
@@ -146,12 +148,12 @@ export function createWorld(canvas, { reduced }) {
     const mid = Math.sin(f * Math.PI) * (i > 0 && i < N ? 1 : 0); // ease back between rooms
     let d = k('dist') + mid * 4.5, h = k('h') + mid * 1.6;
     const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), span = portrait ? 0.98 : 0.62;
-    const fit = Math.max(k('need') / (2 * tan * cam.aspect * span), portrait ? (lerp(A.tall || A.need, B.tall || B.need, f) * 0.8 + 2.4) / tan * lerp(Math.max(1, 770 / H), 1, clamp(pos)) : 0), z = Math.max(1, fit / (d - k('tz') * 0.35));
+    const fit = Math.max(k('need') / (2 * tan * cam.aspect * span), portrait ? (lerp(A.tall || A.need, B.tall || B.need, f) * 0.8 + 2.4) / tan * lerp(Math.max(1, 770 / S), 1, clamp(pos)) * H / S : 0), z = Math.max(1, fit / (d - k('tz') * 0.35));
     d = k('tz') + (d - k('tz')) * z * lerp(1.35, 1, io); h = k('ty') + (h - k('ty')) * z;
     sx = damp(sx, mx, 3, dt); sy = damp(sy, my, 3, dt);
     const o = reduced ? 0 : 1;
     cam.position.set(sx * 1.3 * o, h - sy * 0.8 * o, d); cam.lookAt(0, k('ty'), k('tz'));
-    cam.setViewOffset(W, H, portrait ? 0 : -W * lerp(0.2, 0.2, f), portrait ? H * lerp(A.up, B.up, f) : -Math.max(0, 112 - H * 0.1), W, H);
+    cam.setViewOffset(W, H, portrait ? 0 : -W * lerp(0.2, 0.2, f), portrait ? H / 2 - S * (0.5 - lerp(A.up, B.up, f)) : -Math.max(0, 112 - H * 0.1), W, H);
 
     sun.color.copy(col.set(A.sun)).lerp(col2.set(B.sun), f); sun.intensity = k('sunI'); sun.position.set(k('sunX'), k('sunY'), 13);
     hemi.intensity = k('hemi'); const gl = smooth(k('glow')); scene.environmentIntensity = lerp(0.38, 0.12, gl);

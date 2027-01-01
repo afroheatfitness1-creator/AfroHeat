@@ -25,6 +25,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
 .skip:focus { top: 1rem; }
 
 #gym { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; touch-action: pan-y; cursor: grab; }
+.svh { position: fixed; top: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; } /* measured in world.js */
 #gym.hot { cursor: pointer; }
 #gym.held { cursor: grabbing; }
 .scrim { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 26%, color-mix(in srgb, var(--bg) 82%, transparent) 38%, transparent 54%); }
@@ -524,7 +525,7 @@ address .lead { font-weight: 700; }
   .gallery ul, .change ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .deck { --w: min(29vw, 14rem); height: calc(var(--w) * 1.7); }
   #inside .row { flex-wrap: nowrap; gap: .5rem; } #inside .btn { font-size: .95rem; padding-inline: .85rem 1.3rem; white-space: nowrap; }
-  .hero.panel { padding-top: 39svh; }
+  .hero.panel { padding-top: 43svh; }
   .hero h1 { font-size: clamp(2.1rem, 10.2vw, 3.2rem); }
   .hero .lead { margin-top: .7rem; font-size: .97rem; line-height: 1.42; }
   .hero .row { margin-top: 1rem; }
@@ -592,8 +593,6 @@ address .lead { font-weight: 700; }
 @media (min-width: 500px) and (max-width: 760px) { .hero.panel { padding-top: 44svh; } }
 
 @media (max-width: 440px) { #strength .row { flex-wrap: wrap; } } /* the membership button drops under the trial button */
-#studio h2 { font-size: clamp(2rem, min(3.5vw, 6.6vh), 3.5rem); text-wrap: balance; }
-@media (max-width: 760px) { #studio h2 { font-size: clamp(1.5rem, 6.4vw, 2.3rem); } }
 @media (max-width: 440px) { .top { gap: .75rem; } .top .logo { --h: 1.2rem; } .top .btn { padding-inline: .8rem 1.2rem; font-size: .92rem; } }
 @media (max-width: 370px) { .top { gap: .6rem; } .top .logo { --h: 1.08rem; } .top .btn { padding-inline: .7rem 1.1rem; font-size: .86rem; } }
 /* short phones: the room text starts a little higher and is a little smaller, so it all fits above the bottom bar */
