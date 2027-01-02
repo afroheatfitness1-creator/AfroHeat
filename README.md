@@ -37,7 +37,7 @@ The website that was here before this one is kept under the tag `old-site`.
 |---|---|
 | Prices, plan names, what each plan includes | `src/plans.js` (used by the home page, Prices page and WhatsApp messages) |
 | WhatsApp number | `whatsapp` in `src/plans.js` (one place) |
-| Phone number for calls | search the project for `904242222` and `90 424 2222` |
+| Phone number (calls and WhatsApp, the same one) | search the project for `997030405` and `0997 03 04 05` |
 | Text on a page | `src/pages/<page>.html` |
 | Page title and Google description | the first line of `src/pages/<page>.html`; `share` and `shareText` there are the title and text shown when the link is shared |
 | Menu, header, footer, phone buttons | `src/layout.mjs` |
@@ -103,7 +103,7 @@ Links, the sharing picture and the sitemap use `https://www.afroheatfitness.com`
 ## Content rules from the gym
 
 - "Get a Free Trial" is the main button on every page. Its text and WhatsApp message are two lines, `OFFER` and `OFFER_MESSAGE`, in `src/layout.mjs`. Offers change with the season, so when the trial stops, change those two lines and the last line of the price picker (`src/parts/plans.html`). The trial is one gym visit and one class.
-- "Gym-only access" does not include classes and cannot be paused. Only Build Muscle, Burn Fat can.
+- "Gym-only access" does not include classes, and its list does not offer a pause. The longest pause on any plan is 4 weeks.
 - The Build Muscle Burn Fat program (BUMBUFA) is the membership with the gym and the classes. It used to be called "Gym plus class pass".
 - The coaches' cards list only what their certificates and CVs say. Hamrawit's ISSA certificate ends in August 2027, Fre's two in May 2028: update the cards when they are renewed.
 - Only use photos of the new gym (Liko Building).

@@ -4,7 +4,7 @@ export const PLANS = {
   muscle: { name: 'Build Muscle, Burn Fat', also: 'gym and classes', p: [18000, 45900, 70200, 113000], pause: true, base: ['Gym floor and group classes', 'A workout plan made for you', 'Progress tracking', 'Nutrition guidance'] }
 };
 export const MONTHS = [1, 3, 6, 12], TERMS = ['1 month', '3 months', '6 months', '1 year'];
-export const PAUSE = ['Pause options', 'Pause up to 2 weeks', 'Pause up to 1 month', 'Pause up to 3 months'];
+export const PAUSE = ['Pause options', 'Pause up to 2 weeks', 'Pause up to 4 weeks', 'Pause up to 4 weeks'];
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const saving = (p, k) => Math.floor((1 - p[k] / (p[0] * MONTHS[k])) * 100 + 1e-6);
 export const whatsapp = text => `https://wa.me/251997030405?text=${encodeURIComponent(text)}`;

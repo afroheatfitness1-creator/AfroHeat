@@ -51,7 +51,7 @@ const foot = `<footer class="foot">
     </div>
   </div>
   <nav class="foot-pages" aria-label="Pages">${FOOT.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav>
-  <nav class="foot-contact" aria-label="Contact and social"><a href="tel:+251904242222">+251 90 424 2222</a><a href="mailto:afroheatfitness1@gmail.com">afroheatfitness1@gmail.com</a><a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSepedOfJ73sJBami1wnX_kzlhiLJDo1hPtrqPQErGeW-fpwzw/viewform">Become an instructor</a>${social}</nav>
+  <nav class="foot-contact" aria-label="Contact and social"><a href="tel:+251997030405">0997 03 04 05</a><a href="mailto:afroheatfitness1@gmail.com">afroheatfitness1@gmail.com</a><a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSepedOfJ73sJBami1wnX_kzlhiLJDo1hPtrqPQErGeW-fpwzw/viewform">Become an instructor</a>${social}</nav>
   ${end}
   ${made}
 </footer>`;
