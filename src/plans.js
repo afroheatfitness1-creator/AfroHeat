@@ -4,7 +4,7 @@ export const PLANS = {
   muscle: { name: 'Build Muscle, Burn Fat', also: 'gym and classes', p: [18000, 45900, 70200, 113000], pause: true, base: ['Gym floor and group classes', 'A workout plan made for you', 'Progress tracking', 'Nutrition guidance'] }
 };
 export const MONTHS = [1, 3, 6, 12], TERMS = ['1 month', '3 months', '6 months', '1 year'];
-export const PAUSE = ['Pause options', 'Pause up to 2 weeks', 'Pause up to 4 weeks', 'Pause up to 4 weeks'];
+export const PAUSE = 'Pause for up to 4 weeks, depending on plan length';
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const saving = (p, k) => Math.floor((1 - p[k] / (p[0] * MONTHS[k])) * 100 + 1e-6);
 export const whatsapp = text => `https://wa.me/251997030405?text=${encodeURIComponent(text)}`;
@@ -18,7 +18,7 @@ export function startPlans(onPick) {
     $('#join').href = whatsapp(`Hi AfroHeat, I would like to join. My plan: ${P.name}${P.also ? ` (${P.also})` : ''}, ${TERMS[k]} (${fmt(total)} ETB).`);
     $('#total').textContent = fmt(total);
     $('#per').textContent = k ? `About ${fmt(total / MONTHS[k])} ETB a month. You save ${fmt(P.p[0] * MONTHS[k] - total)} ETB${k === 3 ? ' with our special yearly discount' : ''}.` : 'Perfect for getting started.';
-    $('#incl').innerHTML = [...P.base, ...(P.pause ? [PAUSE[k]] : []), 'Women-only environment'].map(t => `<li>${t}</li>`).join('');
+    $('#incl').innerHTML = [...P.base, ...(P.pause ? [PAUSE] : []), 'Women-only environment'].map(t => `<li>${t}</li>`).join('');
     onPick?.(k);
   };
   $('#plans').addEventListener('change', draw);
